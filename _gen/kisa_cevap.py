@@ -45,9 +45,9 @@ D = {
  'yuzde-hesaplama': ('<h2>Yüzde Nedir? Temel Kavramlar</h2>', 'before', 'Yüzde nasıl hesaplanır?',
    'Bir sayının yüzdesi, sayının yüzde değeriyle çarpılıp <strong>100’e bölünmesiyle</strong> bulunur. İki değer arasındaki yüzde değişim ise farkın eski değere bölünüp 100 ile çarpılmasıyla hesaplanır; sonuç pozitifse artış, negatifse azalıştır.',
    'Yüzde = Sayı × Oran ÷ 100 · Değişim % = (Yeni − Eski) ÷ Eski × 100', '250’nin %20’si: 250 × 20 ÷ 100 = <strong>50</strong> · 80’den 100’e artış: 20 ÷ 80 × 100 = <strong>%25</strong>'),
- 'kira-artis-hesaplama': ('<h2 id="b-oran">Ekim 2026 kira artış oranı ne kadar?</h2>', 'before', 'Kira artışı nasıl hesaplanır?',
+ 'kira-artis-hesaplama': ('<h2 id="b-oran">', 'before', 'Kira artışı nasıl hesaplanır?',
    'Konut kiralarında yeni kira, mevcut kiranın <strong>12 aylık TÜFE ortalaması oranında</strong> artırılmasıyla bulunur; bu oran yasal üst sınırdır. Oran, kira döneminin yenilendiği aydan önceki ay için TÜİK’in açıkladığı 12 aylık ortalama değişimdir ve her ay yeniden belirlenir.',
-   'Yeni kira = Mevcut kira × (1 + 12 aylık TÜFE ortalaması ÷ 100)', 'Ekim 2026’da yenilenen 20.000 ₺ kira: 20.000 × 1,3149 = <strong>26.298 ₺</strong> (%31,49 artış)'),
+   'Yeni kira = Mevcut kira × (1 + 12 aylık TÜFE ortalaması ÷ 100)', 'Aralık 2026’da yenilenen 20.000 ₺ kira: 20.000 × 1,3113 = <strong>26.226 ₺</strong> (%31,13 artış)'),
 }
 
 STYLE = ('border:2px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:16px 18px;margin:14px 0 22px;line-height:1.65;font-size:.95rem')

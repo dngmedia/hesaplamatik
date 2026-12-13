@@ -656,7 +656,7 @@ function hesapla(){
     return {main:[a+' sonundaki '+tl(t,0)+' → '+b+' sonunda', tl(t*c)], sub:'Toplam (kümülatif) enflasyon: '+pct((c-1)*100,1),
       rows:[['Fiyatlar kaç kat arttı?',num(c,2)+' kat'],['Yıllık ortalama enflasyon',pct(yillik)],['Paranın alım gücü kaybı',pct((1-1/c)*100,1),'neg'],[b+' sonundaki '+tl(t,0)+'’nin '+a+' değeri',tl(t/c)]],
       extra:'<table><thead><tr><th>Yıl</th><th>Yıllık TÜFE</th><th>Tutarın karşılığı</th></tr></thead><tbody>'+tab.join('')+'</tbody></table>',
-      note:'TÜİK Aralık ayı yıllık TÜFE değerleri kullanılmıştır. Ekim 2026 itibarıyla yıllık TÜFE %29,77’dir.'};
+      note:'TÜİK Aralık ayı yıllık TÜFE değerleri kullanılmıştır. Kasım 2026 itibarıyla yıllık TÜFE %30,08’dir.'};
   }
   if(m==='gelecek'){
     var r=v('oran'), n=v('yil'); if(!(r>-100)||!(n>0)) return 'Enflasyon oranını ve süreyi girin.'; var c=Math.pow(1+r/100,n);
@@ -681,7 +681,7 @@ article='''
 <tr><td>2014</td><td>%8,17</td><td>2022</td><td>%64,27</td></tr><tr><td>2015</td><td>%8,81</td><td>2023</td><td>%64,77</td></tr>
 <tr><td>2016</td><td>%8,53</td><td>2024</td><td>%44,38</td></tr><tr><td>2017</td><td>%11,92</td><td>2025</td><td>%30,89</td></tr>
 </tbody></table></div>
-<p>2026 yılında yıllık enflasyon Ekim ayı itibarıyla %29,77 olarak açıklanmıştır (TÜİK, 3 Kasım 2026).</p>
+<p>2026 yılında yıllık enflasyon Kasım ayı itibarıyla %30,08 olarak açıklanmıştır (TÜİK, 3 Aralık 2026). Ocak–Kasım döneminde fiyatlar %28,94 arttı; 2026 yılının tamamına ait oran 4 Ocak 2027’de açıklanacak.</p>
 
 <h2 id="reel">Reel getiri ve enflasyon</h2>
 <p>Yatırımınızın gerçekten kazandırıp kazandırmadığını anlamak için getirisini enflasyonla karşılaştırmanız gerekir. %40 faiz getirisi, %30 enflasyon ortamında yaklaşık %7,7 reel getiriye karşılık gelir: 1,40 ÷ 1,30 − 1. Maaş artışınızın enflasyonun üzerinde olup olmadığını <a href="/maas-zam-hesaplama.html">maaş zam hesaplama</a>, birikiminizin getirisini <a href="/mevduat-faizi-hesaplama.html">mevduat faizi hesaplama</a> ile kontrol edebilirsiniz.</p>
@@ -973,6 +973,7 @@ YIUFE = {
  '2024-01': 3035.59, '2024-02': 3149.03, '2024-03': 3252.79, '2024-04': 3369.98, '2024-05': 3435.96, '2024-06': 3483.25, '2024-07': 3550.88, '2024-08': 3610.51, '2024-09': 3659.84, '2024-10': 3707.10, '2024-11': 3731.43, '2024-12': 3746.52,
  '2025-01': 3861.33, '2025-02': 3943.01, '2025-03': 4017.30, '2025-04': 4128.19, '2025-05': 4230.69, '2025-06': 4334.94, '2025-07': 4409.73, '2025-08': 4518.89, '2025-09': 4632.89, '2025-10': 4708.20, '2025-11': 4747.63, '2025-12': 4783.04,
  '2026-01': 4910.53, '2026-02': 5029.76, '2026-03': 5145.36, '2026-04': 5308.46, '2026-05': 5454.58, '2026-06': 5552.52, '2026-07': 5637.14, '2026-08': 5781.74, '2026-09': 5901.26, '2026-10': 5998.51,
+ '2026-11': 6076.82,   # TÜİK 3.12.2026 (bülten 58036)
 }
 # Yeni ay açıklanınca buraya eklenir (her ayın 3'ü). Aşağıdaki kontroller veriyi TÜİK'in yayımladığı oranlarla doğrular.
 def _yo(a, b):
@@ -986,6 +987,8 @@ def _ort(bit_y, bit_m):
     return sum(ks) / 12
 assert _yo('2021-12', '2020-12') == 79.89 and _yo('2022-12', '2021-12') == 97.72 and _yo('2023-12', '2022-12') == 44.22 and _yo('2024-12', '2023-12') == 28.52
 assert _yo('2026-10', '2025-10') == 27.41 and _yo('2026-10', '2026-09') == 1.65 and _yo('2026-09', '2025-09') == 27.38 and _yo('2026-10', '2025-12') == 25.41
+assert _yo('2026-11', '2025-11') == 28.00 and _yo('2026-11', '2026-10') == 1.31 and _yo('2026-11', '2025-12') == 27.05
+assert round((_ort(2026, 11) / _ort(2025, 11) - 1) * 100, 2) == 27.89
 assert round((_ort(2026, 10) / _ort(2025, 10) - 1) * 100, 2) == 27.83 and round((_ort(2025, 10) / _ort(2024, 10) - 1) * 100, 2) == 25.49
 DAK_SON = max(YIUFE)                       # son açıklanan endeks ayı
 DAK_IST = 150000                           # 2026 istisna
@@ -1030,9 +1033,9 @@ def _yz(x, d=1):
     return ('%' + f'{x * 100:.{d}f}').replace('.', ',')
 
 # Örnek senaryolar (hepsi kodla hesaplanır)
-DAK_ORN = [('2022-06-15', 1500000, '2026-11-16', 6500000, 130000), ('2024-03-10', 2800000, '2026-11-16', 6500000, 130000),
-           ('2025-05-20', 3000000, '2026-11-16', 5200000, 104000), ('2023-09-05', 2000000, '2026-11-16', 4700000, 94000),
-           ('2026-08-10', 4000000, '2026-11-16', 4400000, 88000)]
+DAK_ORN = [('2022-06-15', 1500000, '2026-12-14', 6500000, 130000), ('2024-03-10', 2800000, '2026-12-14', 6500000, 130000),
+           ('2025-05-20', 3000000, '2026-12-14', 5200000, 104000), ('2023-09-05', 2000000, '2026-12-14', 4700000, 94000),
+           ('2026-08-10', 4000000, '2026-12-14', 4400000, 88000)]
 def _orn_satir(o):
     r = _dak(*o); a = _dd.date.fromisoformat(o[0])
     return (f'<tr><td>{_AYT[a.month-1]} {a.year}</td><td>{_tl0(o[1])} ₺</td><td>{_tl0(o[3])} ₺</td><td>{_yz(r["art"])}{"" if r["art"] >= 0.10 else " (endeksleme yok)"}</td>'
@@ -1040,8 +1043,8 @@ def _orn_satir(o):
 DAK_ORN_T = ('<div class="table-wrap"><table><thead><tr><th>Alış tarihi</th><th>Alış bedeli</th><th>Satış bedeli</th><th>Yİ-ÜFE artışı</th><th>Endeksli maliyet</th><th>Safi kazanç</th><th>Gelir vergisi</th></tr></thead><tbody>'
              + ''.join(_orn_satir(o) for o in DAK_ORN) + '</tbody></table></div>')
 
-# Alış ayına göre endeksleme katsayısı (Kasım 2026 satışları: Ekim 2026 endeksi esas alınır)
-_es = YIUFE['2026-10']
+# Alış ayına göre endeksleme katsayısı (Aralık 2026 satışları: Kasım 2026 endeksi esas alınır)
+_es = YIUFE['2026-11']
 _ka = []
 for y, m in [(2021, 12)] + [(y, m) for y in range(2022, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)]:
     d = _dd.date(y, m, 1); ea = YIUFE[_onceki(d)]; k = _es / ea
@@ -1051,7 +1054,7 @@ DAK_KAT_T = ('<div class="table-wrap"><table><thead><tr><th>Alış ayı</th><th>
 DAK_TAR_T = ('<div class="table-wrap"><table><thead><tr><th>Vergiye tabi kazanç (istisna düşüldükten sonra)</th><th>Oran</th></tr></thead><tbody>'
              + ''.join(f'<tr><td>{_tl0(alt)} ₺ – {_tl0(ust)} ₺</td><td>%{int(o*100)}</td></tr>' if ust else f'<tr><td>{_tl0(alt)} ₺ üzeri</td><td>%{int(o*100)}</td></tr>'
                        for (ust, o), alt in zip(DAK_TAR, [0] + [u for u, _ in DAK_TAR[:-1]])) + '</tbody></table></div>')
-_o1 = _dak(*DAK_ORN[0]); _o1e = (YIUFE[_onceki(_dd.date.fromisoformat(DAK_ORN[0][0]))], YIUFE['2026-10'])
+_o1 = _dak(*DAK_ORN[0]); _o1e = (YIUFE[_onceki(_dd.date.fromisoformat(DAK_ORN[0][0]))], YIUFE['2026-11'])
 _o1n = _dak(DAK_ORN[0][0], DAK_ORN[0][1], DAK_ORN[0][2], DAK_ORN[0][3], DAK_ORN[0][4])
 _ham = DAK_ORN[0][3] - DAK_ORN[0][1] - DAK_ORN[0][4]   # endekslemesiz kazanç
 _ham_v = _gv26(max(0, _ham - DAK_IST))
@@ -1109,17 +1112,17 @@ article=f'''
 <li><b>Giderler:</b> Satış sırasında sizin ödediğiniz tapu harcı, emlakçı komisyonu gibi masraflar kazançtan düşülür. Alıcının ödediği kalemler düşülemez.</li>
 <li><b>İstisna:</b> Bir takvim yılındaki toplam değer artış kazancının {_tl0(DAK_IST)} ₺’si vergi dışıdır. Aynı yıl birden fazla satış varsa kazançlar toplanır, istisna bir kez uygulanır.</li>
 </ul>
-<div class="example"><p><b>Örnek:</b> Haziran 2022’de {_tl0(DAK_ORN[0][1])} ₺’ye alınan daire Kasım 2026’da {_tl0(DAK_ORN[0][3])} ₺’ye satılıyor; satıcı {_tl0(DAK_ORN[0][4])} ₺ tapu harcı ödüyor.</p>
-<p>Mayıs 2022 Yİ-ÜFE’si {_tl2(_o1e[0])}, Ekim 2026 Yİ-ÜFE’si {_tl2(_o1e[1])}; artış {_yz(_o1["art"])}. Endeksli maliyet {_tl0(_o1["mal"])} ₺ olur. Safi kazanç {_tl0(_o1["kaz"])} ₺, istisna sonrası matrah {_tl0(_o1["mat"])} ₺, ödenecek gelir vergisi <b>{_tl0(_o1["vergi"])} ₺</b>.</p>
+<div class="example"><p><b>Örnek:</b> Haziran 2022’de {_tl0(DAK_ORN[0][1])} ₺’ye alınan daire Aralık 2026’da {_tl0(DAK_ORN[0][3])} ₺’ye satılıyor; satıcı {_tl0(DAK_ORN[0][4])} ₺ tapu harcı ödüyor.</p>
+<p>Mayıs 2022 Yİ-ÜFE’si {_tl2(_o1e[0])}, Kasım 2026 Yİ-ÜFE’si {_tl2(_o1e[1])}; artış {_yz(_o1["art"])}. Endeksli maliyet {_tl0(_o1["mal"])} ₺ olur. Safi kazanç {_tl0(_o1["kaz"])} ₺, istisna sonrası matrah {_tl0(_o1["mat"])} ₺, ödenecek gelir vergisi <b>{_tl0(_o1["vergi"])} ₺</b>.</p>
 <p>Endeksleme olmasaydı kazanç {_tl0(_ham)} ₺ görünür ve vergi {_tl0(_ham_v)} ₺ çıkardı. Endeksleme bu örnekte vergiyi {_tl0(_ham_v - _o1["vergi"])} ₺ azaltıyor.</p></div>
 
-<h2 id="ornekler">Örnek hesaplamalar (Kasım 2026 satışı)</h2>
+<h2 id="ornekler">Örnek hesaplamalar (Aralık 2026 satışı)</h2>
 <p>Satıcının satış bedelinin %2’si kadar tapu harcı ödediği varsayımıyla:</p>
 {DAK_ORN_T}
 <p>Yüksek enflasyon dönemlerinde endeksleme kazancın büyük kısmını siler. Fiyatı Yİ-ÜFE’den hızlı artan gayrimenkullerde ise vergi doğar; dördüncü satırda kazanç istisnanın altında kaldığı için vergi çıkmıyor. Son satırdaki gibi birkaç ay içinde yapılan satışlarda endeks artışı %10’un altında kaldığından endeksleme yapılamaz.</p>
 
 <h2 id="katsayi">Alış ayına göre Yİ-ÜFE endeksleme katsayıları</h2>
-<p>Kasım 2026’da yapılan satışlarda Ekim 2026 endeksi ({_tl2(_es)}) esas alınır. Alış ayınıza göre alış bedelinizin çarpılacağı katsayı:</p>
+<p>Aralık 2026’da yapılan satışlarda Kasım 2026 endeksi ({_tl2(_es)}) esas alınır. Alış ayınıza göre alış bedelinizin çarpılacağı katsayı:</p>
 {DAK_KAT_T}
 <p>Endeks değerleri TÜİK’in Yurt İçi Üretici Fiyat Endeksi (2003=100) serisinden alınmıştır. Hesaplayıcı, girdiğiniz tarihlere göre doğru ayları kendisi seçer.</p>
 

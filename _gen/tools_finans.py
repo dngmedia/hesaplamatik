@@ -323,13 +323,13 @@ related=['kira-artis-hesaplama','tapu-harci-hesaplama','metrekare-fiyat-hesaplam
 # ───────────────────────── KİRA ARTIŞ ─────────────────────────
 TOOLS.append(dict(
 slug='kira-artis-hesaplama', name='Kira Artış Hesaplama', cat='gayrimenkul', ico='📈',
-title='Kira Artış Oranı Kasım 2026: %31,23 – Yeni Kiranızı Hesaplayın | Hesaplarsın',
-desc='Kasım 2026 yasal kira artış oranı %31,23 oldu (TÜİK, 3 Kasım). 20.000 TL kira en fazla 26.246 TL olur. Kiranızı girin, yenileme ayınıza göre yeni kiranızı görün.',
-h1='📈 Kira Artış Hesaplama (Kasım 2026: %31,23)',
+title='Kira Artış Oranı Aralık 2026: %31,13 – Yeni Kiranızı Hesaplayın | Hesaplarsın',
+desc='Aralık 2026 yasal kira artış oranı %31,13 oldu (TÜİK, 3 Aralık). 20.000 TL kira en fazla 26.226 TL olur. Kiranızı girin, yenileme ayınıza göre yeni kiranızı görün.',
+h1='📈 Kira Artış Hesaplama (Aralık 2026: %31,13)',
 lead='Kira sözleşmenizin yenilendiği ayı ve mevcut kiranızı seçin; Türk Borçlar Kanunu’na göre uygulanabilecek en yüksek yasal kira artışını ve yeni kiranızı görün.',
 form='''<div class="form-grid">
 <div class="field"><label for="kira">Mevcut Aylık Kira (₺)</label><input type="number" id="kira" placeholder="örn: 20.000" inputmode="decimal"></div>
-<div class="field"><label for="ay">Sözleşme Yenileme Ayı</label><select id="ay"><option value="31.23" selected>Kasım 2026 – %31,23</option><option value="31.49">Ekim 2026 – %31,49</option><option value="31.79">Eylül 2026 – %31,79</option><option value="31.90">Ağustos 2026 – %31,90</option><option value="32.03">Temmuz 2026 – %32,03</option><option value="32.24">Haziran 2026 – %32,24</option><option value="32.43">Mayıs 2026 – %32,43</option><option value="32.82">Nisan 2026 – %32,82</option><option value="33.39">Mart 2026 – %33,39</option><option value="33.98">Şubat 2026 – %33,98</option><option value="34.88">Ocak 2026 – %34,88</option><option value="manuel">Diğer ay (oranı kendim gireceğim)</option></select></div>
+<div class="field"><label for="ay">Sözleşme Yenileme Ayı</label><select id="ay"><option value="31.13" selected>Aralık 2026 – %31,13</option><option value="31.23">Kasım 2026 – %31,23</option><option value="31.49">Ekim 2026 – %31,49</option><option value="31.79">Eylül 2026 – %31,79</option><option value="31.90">Ağustos 2026 – %31,90</option><option value="32.03">Temmuz 2026 – %32,03</option><option value="32.24">Haziran 2026 – %32,24</option><option value="32.43">Mayıs 2026 – %32,43</option><option value="32.82">Nisan 2026 – %32,82</option><option value="33.39">Mart 2026 – %33,39</option><option value="33.98">Şubat 2026 – %33,98</option><option value="34.88">Ocak 2026 – %34,88</option><option value="manuel">Diğer ay (oranı kendim gireceğim)</option></select></div>
 <div class="field" id="f-oran" style="display:none"><label for="oran">Kira Artış Oranı (%)</label><input type="number" id="oran" placeholder="örn: 32,5" inputmode="decimal"></div>
 <div class="field"><label for="anlasma">Sözleşmedeki Artış Oranı (%) <small>isteğe bağlı</small></label><input type="number" id="anlasma" placeholder="örn: 25" inputmode="decimal"></div>
 </div>''',
@@ -344,10 +344,10 @@ function hesapla(){
     note:(a>o?'Sözleşmedeki oran (%'+num(a,2)+') yasal sınırı aştığı için yasal sınır uygulanır. ':'')+'Oran, kira döneminin başladığı aydan önceki ayın TÜİK verisine göre belirlenir.'};
 }''',
 article='''
-<h2 id="oran">Kasım 2026 kira artış oranı ne kadar?</h2>
-<p>TÜİK’in 3 Kasım 2026’da açıkladığı Ekim ayı enflasyon verisine göre, tüketici fiyat endeksinin (TÜFE) <b>12 aylık ortalama değişimi %31,23</b> olmuştur. Kira sözleşmesi Kasım 2026’da yenilenen konut ve işyeri kiracıları için uygulanabilecek en yüksek kira artış oranı budur. Ekim 2026’da yenilenen sözleşmeler için oran %31,49 idi.</p>
+<h2 id="oran">Aralık 2026 kira artış oranı ne kadar?</h2>
+<p>TÜİK’in 3 Aralık 2026’da açıkladığı Kasım ayı enflasyon verisine göre, tüketici fiyat endeksinin (TÜFE) <b>12 aylık ortalama değişimi %31,13</b> olmuştur. Kira sözleşmesi Aralık 2026’da yenilenen konut ve işyeri kiracıları için uygulanabilecek en yüksek kira artış oranı budur. Kasım 2026’da yenilenen sözleşmeler için oran %31,23 idi.</p>
 <div class="formula">Yeni kira = Mevcut kira × (1 + Kira artış oranı ÷ 100)</div>
-<div class="example"><p><b>Örnek:</b> Kasım 2026’da yenilenen 20.000 ₺’lik kira: 20.000 × 1,3123 = <b>26.246 ₺</b> (aylık artış 6.246 ₺).</p></div>
+<div class="example"><p><b>Örnek:</b> Aralık 2026’da yenilenen 20.000 ₺’lik kira: 20.000 × 1,3113 = <b>26.226 ₺</b> (aylık artış 6.226 ₺).</p></div>
 
 <h2 id="yasal">Kira artışında yasal sınır nedir?</h2>
 <p>Türk Borçlar Kanunu’nun 344. maddesine göre yenilenen kira dönemlerinde kira artışı, bir önceki kira yılındaki <b>TÜFE’nin 12 aylık ortalamalara göre değişim oranını</b> geçemez. Konutlarda 2022–2024 arasında uygulanan %25 sınırı 1 Temmuz 2024’te sona ermiştir; şu an konut ve işyerleri için aynı kural geçerlidir.</p>
@@ -360,28 +360,29 @@ article='''
 <h2 id="tablo">2026 kira artış oranları (aylara göre)</h2>
 <p>Kira sözleşmenizin <b>yenilendiği aya</b> göre uygulanabilecek en yüksek artış oranları. Oran, bir önceki ayın TÜİK enflasyon verisindeki “12 aylık ortalamalara göre değişim”dir:</p>
 <div class="table-wrap"><table><thead><tr><th>Kira yenileme ayı</th><th>Dayandığı veri</th><th>Yasal üst sınır</th><th>20.000 ₺ kira olur</th></tr></thead><tbody>
-<tr><td>Aralık 2026</td><td>Kasım 2026 enflasyonu</td><td colspan="2">3 Aralık 2026’da açıklanacak</td></tr>
+<tr><td>Ocak 2027</td><td>Aralık 2026 enflasyonu</td><td colspan="2">4 Ocak 2027’de açıklanacak</td></tr>
+<tr><td>Aralık 2026</td><td>Kasım 2026 enflasyonu</td><td><b>%31.13</b></td><td>26.226 ₺</td></tr>
 <tr><td>Kasım 2026</td><td>Ekim 2026 enflasyonu</td><td><b>%31.23</b></td><td>26.246 ₺</td></tr>
 <tr><td>Ekim 2026</td><td>Eylül 2026 enflasyonu</td><td><b>%31.49</b></td><td>26.298 ₺</td></tr><tr><td>Eylül 2026</td><td>Ağustos 2026 enflasyonu</td><td><b>%31.79</b></td><td>26.358 ₺</td></tr><tr><td>Ağustos 2026</td><td>Temmuz 2026 enflasyonu</td><td><b>%31.90</b></td><td>26.380 ₺</td></tr><tr><td>Temmuz 2026</td><td>Haziran 2026 enflasyonu</td><td><b>%32.03</b></td><td>26.406 ₺</td></tr><tr><td>Haziran 2026</td><td>Mayıs 2026 enflasyonu</td><td><b>%32.24</b></td><td>26.448 ₺</td></tr><tr><td>Mayıs 2026</td><td>Nisan 2026 enflasyonu</td><td><b>%32.43</b></td><td>26.486 ₺</td></tr><tr><td>Nisan 2026</td><td>Mart 2026 enflasyonu</td><td><b>%32.82</b></td><td>26.564 ₺</td></tr><tr><td>Mart 2026</td><td>Şubat 2026 enflasyonu</td><td><b>%33.39</b></td><td>26.678 ₺</td></tr><tr><td>Şubat 2026</td><td>Ocak 2026 enflasyonu</td><td><b>%33.98</b></td><td>26.796 ₺</td></tr><tr><td>Ocak 2026</td><td>Aralık 2025 enflasyonu</td><td><b>%34.88</b></td><td>26.976 ₺</td></tr>
 </tbody></table></div>
-<p>Tablo, enflasyonun 2026 boyunca yavaşladığını da gösteriyor: Ocak’ta %34,88 olan kira artış sınırı Kasım’da %31,23’e geriledi. Aynı 20.000 ₺’lik kira için bu, Ocak’ta yenilenen kiracıya göre Kasım’da yenilenen kiracının ayda yaklaşık 730 ₺ daha az zam ödemesi demek.</p>
+<p>Tablo, enflasyonun 2026 boyunca yavaşladığını da gösteriyor: Ocak’ta %34,88 olan kira artış sınırı Aralık’ta %31,13’e geriledi. Aynı 20.000 ₺’lik kira için bu, Ocak’ta yenilenen kiracıya göre Aralık’ta yenilenen kiracının ayda 750 ₺ daha az zam ödemesi demek.</p>
 <p>Oranlar her ayın 3’ünde (hafta sonuna denk gelirse sonraki iş günü) TÜİK tarafından açıklanan enflasyon verileriyle güncellenir. Sonraki açıklama tarihleri için <a href="/ekonomi-takvimi.html#enflasyon">ekonomi takvimine</a> bakabilirsiniz. Diğer aylar için hesaplayıcıda “Diğer ay” seçeneğiyle oranı elle girebilirsiniz.</p>
 
-<h2 id="kira-tablosu">Kasım 2026 kira zammı tablosu</h2>
-<p>%31,23 yasal üst sınırla yeni kira tutarları:</p>
+<h2 id="kira-tablosu">Aralık 2026 kira zammı tablosu</h2>
+<p>%31,13 yasal üst sınırla yeni kira tutarları:</p>
 <div class="table-wrap"><table><thead><tr><th>Mevcut kira</th><th>Yeni kira (en fazla)</th><th>Aylık artış</th><th>Yıllık ek ödeme</th></tr></thead><tbody>
-<tr><td>10.000 ₺</td><td>13.123 ₺</td><td>3.123 ₺</td><td>37.476 ₺</td></tr><tr><td>15.000 ₺</td><td>19.684 ₺</td><td>4.684 ₺</td><td>56.214 ₺</td></tr><tr><td>20.000 ₺</td><td>26.246 ₺</td><td>6.246 ₺</td><td>74.952 ₺</td></tr><tr><td>25.000 ₺</td><td>32.808 ₺</td><td>7.808 ₺</td><td>93.690 ₺</td></tr><tr><td>30.000 ₺</td><td>39.369 ₺</td><td>9.369 ₺</td><td>112.428 ₺</td></tr><tr><td>40.000 ₺</td><td>52.492 ₺</td><td>12.492 ₺</td><td>149.904 ₺</td></tr><tr><td>50.000 ₺</td><td>65.615 ₺</td><td>15.615 ₺</td><td>187.380 ₺</td></tr>
+<tr><td>10.000 ₺</td><td>13.113 ₺</td><td>3.113 ₺</td><td>37.356 ₺</td></tr><tr><td>15.000 ₺</td><td>19.670 ₺</td><td>4.670 ₺</td><td>56.040 ₺</td></tr><tr><td>20.000 ₺</td><td>26.226 ₺</td><td>6.226 ₺</td><td>74.712 ₺</td></tr><tr><td>25.000 ₺</td><td>32.782 ₺</td><td>7.782 ₺</td><td>93.384 ₺</td></tr><tr><td>30.000 ₺</td><td>39.339 ₺</td><td>9.339 ₺</td><td>112.068 ₺</td></tr><tr><td>40.000 ₺</td><td>52.452 ₺</td><td>12.452 ₺</td><td>149.424 ₺</td></tr><tr><td>50.000 ₺</td><td>65.565 ₺</td><td>15.565 ₺</td><td>186.780 ₺</td></tr>
 </tbody></table></div>
 
 <h2 id="ortalama">Neden yıllık enflasyon değil, 12 aylık ortalama?</h2>
-<p>Haberlerde sık geçen “yıllık enflasyon” ile kira artışında kullanılan oran farklıdır. Ekim 2026’da yıllık enflasyon <b>%29,77</b> iken kira artış sınırı <b>%31,23</b> oldu. Çünkü kira artışında son 12 ayın endeks ortalaması, bir önceki 12 ayın ortalamasıyla karşılaştırılır. Enflasyon düşerken 12 aylık ortalama yıllık orandan bir süre daha yüksek kalır; enflasyon yükselirken ise tersi olur. Kira artışında her zaman TÜİK bülteninde “12 aylık ortalamalara göre değişim” başlığındaki oran kullanılır.</p>
+<p>Haberlerde sık geçen “yıllık enflasyon” ile kira artışında kullanılan oran farklıdır. Kasım 2026’da yıllık enflasyon <b>%30,08</b> iken kira artış sınırı <b>%31,13</b> oldu. Çünkü kira artışında son 12 ayın endeks ortalaması, bir önceki 12 ayın ortalamasıyla karşılaştırılır. Enflasyon düşerken 12 aylık ortalama yıllık orandan bir süre daha yüksek kalır; enflasyon yükselirken ise tersi olur. Kira artışında her zaman TÜİK bülteninde “12 aylık ortalamalara göre değişim” başlığındaki oran kullanılır.</p>
 
 <h2 id="ay">Hangi ayın oranı uygulanır?</h2>
-<p>Kira yılının başladığı aydan önce açıklanan son oran esas alınır. Sözleşmesi 15 Kasım 2026’da yenilenen kiracı için 3 Kasım’da açıklanan Ekim verisi, yani <b>%31,23</b> kullanılır. Aralık’ta yenilenecek sözleşmeler için oran 3 Aralık 2026’da açıklanacak (ayrıntılar: <a href="/blog/kasim-2026-kira-artis-orani.html">Kasım 2026 kira artış oranı</a>).</p>
+<p>Kira yılının başladığı aydan önce açıklanan son oran esas alınır. Sözleşmesi 15 Aralık 2026’da yenilenen kiracı için 3 Aralık’ta açıklanan Kasım verisi, yani <b>%31,13</b> kullanılır. Ocak 2027’de yenilenecek sözleşmeler için oran 4 Ocak 2027’de açıklanacak (ayrıntılar: <a href="/blog/aralik-2026-kira-artis-orani.html">Aralık 2026 kira artış oranı</a>).</p>
 
 <h2 id="isyeri">İşyeri kiralarında stopaj ve artış</h2>
 <p>Şirket veya şahıs işletmesi olan kiracılar, işyeri kirasında brüt kira üzerinden <b>%20 stopaj</b> keserek vergi dairesine öder; ev sahibine net tutar yatırılır. Kira artışı brüt kira üzerinden hesaplanır.</p>
-<div class="example"><p><b>Örnek:</b> Ev sahibine net 20.000 ₺ ödenen bir dükkânın brüt kirası 20.000 ÷ 0,80 = <b>25.000 ₺</b>’dir. %31,23 artışla yeni brüt kira 32.808 ₺, ev sahibine ödenecek yeni net kira 26.246 ₺ olur; kiracı her ay 6.562 ₺ stopajı vergi dairesine yatırır.</p></div>
+<div class="example"><p><b>Örnek:</b> Ev sahibine net 20.000 ₺ ödenen bir dükkânın brüt kirası 20.000 ÷ 0,80 = <b>25.000 ₺</b>’dir. %31,13 artışla yeni brüt kira 32.782 ₺, ev sahibine ödenecek yeni net kira 26.226 ₺ olur; kiracı her ay 6.556 ₺ stopajı vergi dairesine yatırır.</p></div>
 
 <h2 id="bes-yil">5 yılı dolduran kiracılarda kira tespit davası</h2>
 <p>TÜFE sınırı her kira yılı için geçerlidir; ancak Türk Borçlar Kanunu’nun 344. maddesine göre <b>beş yıldan uzun süreli</b> veya beş yıldan sonra yenilenen kira sözleşmelerinde, bu tarihten sonraki her beş yıllık dönemin başında yeni kira bedeli <b>hâkim tarafından</b> belirlenebilir. Hâkim; TÜFE’deki değişimi, kiralananın durumunu ve çevredeki <b>emsal kira bedellerini</b> dikkate alarak hakkaniyete uygun bir kira belirler.</p>
@@ -407,14 +408,14 @@ article='''
 <p>Kiraya verenler için yatırımın getirisini <a href="/kira-getirisi-hesaplama.html">kira getirisi hesaplama</a>, genel fiyat değişimini görmek için <a href="/enflasyon-hesaplama.html">enflasyon hesaplama</a> aracını kullanabilirsiniz.</p>
 ''',
 faq=[
-('2026’da aylara göre kira artış oranları nedir?','Yenileme ayına göre yasal üst sınırlar: Ocak %34,88, Şubat %33,98, Mart %33,39, Nisan %32,82, Mayıs %32,43, Haziran %32,24, Temmuz %32,03, Ağustos %31,90, Eylül %31,79, Ekim %31,49, Kasım %31,23. Aralık oranı 3 Aralık 2026’da açıklanacak.'),
+('2026’da aylara göre kira artış oranları nedir?','Yenileme ayına göre yasal üst sınırlar: Ocak %34,88, Şubat %33,98, Mart %33,39, Nisan %32,82, Mayıs %32,43, Haziran %32,24, Temmuz %32,03, Ağustos %31,90, Eylül %31,79, Ekim %31,49, Kasım %31,23, Aralık %31,13.'),
 ('5 yıldan uzun oturan kiracıya ne kadar zam yapılabilir?','Beş yılı dolduran kira ilişkilerinde, her beş yıllık dönemin başında yeni kira bedeli kira tespit davasıyla hâkim tarafından emsal kiralar dikkate alınarak belirlenebilir; bu durumda artış TÜFE sınırının üzerinde olabilir. 5 yıl dolmadan TÜFE’nin 12 aylık ortalaması aşılamaz.'),
 
-('Kasım 2026 kira zammı yüzde kaç?','Kasım 2026’da kira sözleşmesi yenilenenler için yasal kira artış üst sınırı %31,23’tür (TÜİK, 3 Kasım 2026). Ekim’de oran %31,49’du.'),
+('Aralık 2026 kira zammı yüzde kaç?','Aralık 2026’da kira sözleşmesi yenilenenler için yasal kira artış üst sınırı %31,13’tür (TÜİK, 3 Aralık 2026). Kasım’da oran %31,23’tü. Ocak 2027 oranı 4 Ocak 2027’de açıklanacak.'),
 ('Kira artışı TÜFE’den fazla olabilir mi?','Hayır. Yenilenen kira dönemlerinde artış, 12 aylık TÜFE ortalamasını geçemez. Yalnızca 5 yılı aşan kira ilişkilerinde hakim hakkaniyete göre yeni bedel belirleyebilir.'),
 ('İşyeri kiralarında da aynı oran mı uygulanır?','Evet. Konut ve çatılı işyeri kiralarında aynı TÜFE 12 aylık ortalama sınırı geçerlidir.'),
 ('Kira artış oranı ne zaman açıklanır?','TÜİK her ayın 3’ünde enflasyon verilerini açıklar; aynı gün o ay yenilenecek kira sözleşmeleri için artış oranı da belli olur.'),
-('20.000 TL kira Kasım 2026’da ne kadar olur?','Kasım 2026’da yenilenen 20.000 TL’lik kira, %31,23 yasal sınırla en fazla 26.246 TL olur.'),
+('20.000 TL kira Aralık 2026’da ne kadar olur?','Aralık 2026’da yenilenen 20.000 TL’lik kira, %31,13 yasal sınırla en fazla 26.226 TL olur.'),
 ('Sözleşmede kira artışı yazmıyorsa ne olur?','Kiraya veren yine yasal sınıra kadar artış talep edebilir; uzlaşılamazsa arabuluculuk ve kira tespit davası yoluna gidilebilir.'),
 ],
 related=['kira-getirisi-hesaplama','enflasyon-hesaplama','tapu-harci-hesaplama','metrekare-fiyat-hesaplama','yuzde-hesaplama'],
@@ -815,10 +816,10 @@ article='''
 <div class="example"><p><b>Örnek:</b> 45.000 ₺ maaşa %30 zam: 45.000 × 1,30 = <b>58.500 ₺</b>. Aylık artış 13.500 ₺, yıllık ek kazanç 162.000 ₺.</p></div>
 
 <h2 id="reel">Reel zam nedir?</h2>
-<p>Reel zam, enflasyonun etkisi çıkarıldıktan sonra maaşınızın alım gücündeki gerçek değişimdir. %30 zam alırken enflasyon %29,77 ise alım gücünüz neredeyse aynı kalmıştır. Reel zam basitçe zam oranından enflasyonu çıkararak değil, şu formülle hesaplanır:</p>
+<p>Reel zam, enflasyonun etkisi çıkarıldıktan sonra maaşınızın alım gücündeki gerçek değişimdir. %30 zam alırken enflasyon %30,08 ise alım gücünüz neredeyse aynı kalmış, hatta çok az gerilemiştir. Reel zam basitçe zam oranından enflasyonu çıkararak değil, şu formülle hesaplanır:</p>
 <div class="formula">Reel zam = (1 + Zam oranı) ÷ (1 + Enflasyon) − 1</div>
-<div class="example"><p><b>Örnek:</b> %30 zam, %29,77 enflasyon → 1,30 ÷ 1,2977 − 1 = <b>%0,18 reel artış</b>.</p></div>
-<p>TÜİK verilerine göre Ekim 2026 itibarıyla yıllık TÜFE %29,77’dir. Geçmiş yıllara göre paranızın değerini görmek için <a href="/enflasyon-hesaplama.html">enflasyon hesaplama</a> aracını kullanabilirsiniz.</p>
+<div class="example"><p><b>Örnek:</b> %30 zam, %30,08 enflasyon → 1,30 ÷ 1,3008 − 1 = <b>%−0,06 reel değişim</b> (alım gücü binde 6 azalır).</p></div>
+<p>TÜİK verilerine göre Kasım 2026 itibarıyla yıllık TÜFE %30,08’dir. Geçmiş yıllara göre paranızın değerini görmek için <a href="/enflasyon-hesaplama.html">enflasyon hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2 id="brut-net">Brüt zam mı net zam mı?</h2>
 <p>Zam oranı brüt maaşa uygulandığında, gelir vergisi dilimleri nedeniyle net maaştaki artış oranı farklı olabilir. Özellikle yılın ilerleyen aylarında vergi dilimi yükseldiği için net artış brüt artıştan düşük görünebilir. Zamlı brüt maaşınızın net karşılığını <a href="/net-maas-hesaplama.html">net maaş hesaplama</a> ile görebilirsiniz.</p>
@@ -846,47 +847,46 @@ slug='memur-emekli-zammi-hesaplama', name='Memur ve Emekli Zammı Hesaplama', ca
 title='Ocak 2027 Memur ve Emekli Zammı Hesaplama | Hesaplarsın',
 desc='Ocak 2027 SSK, Bağ-Kur emeklisi ve memur zammını hesaplayın: 6 aylık enflasyon, %5 toplu sözleşme, enflasyon farkı ve yeni maaşınız tek ekranda.',
 h1='👴 Memur ve Emekli Zammı Hesaplama (Ocak 2027)',
-lead='Maaşınızı ve kalan ayların enflasyon tahminini girin; Ocak 2027’de SSK/Bağ-Kur emeklisi veya memur olarak alacağınız zammı ve yeni maaşınızı görün.',
+lead='Temmuz–Kasım 2026 enflasyonu %9,49 olarak gerçekleşti. Maaşınızı ve Aralık enflasyonu tahminini girin; Ocak 2027’de SSK/Bağ-Kur emeklisi veya memur olarak alacağınız zammı ve yeni maaşınızı görün.',
 form='''<div class="form-grid">
 <div class="field"><label for="tur">Kim için hesaplanacak?</label><select id="tur"><option value="emekli">SSK veya Bağ-Kur emeklisi</option><option value="memur">Memur</option><option value="memuremekli">Memur emeklisi (Emekli Sandığı)</option></select></div>
 <div class="field"><label for="maas">Mevcut Aylık (₺)</label><input type="number" id="maas" placeholder="örn: 30.000" inputmode="decimal"></div>
-<div class="field"><label for="aylik">Kasım–Aralık aylık ortalama enflasyon tahmini (%)</label><input type="number" id="aylik" value="0.6" inputmode="decimal"></div>
-<div class="field"><label for="alti">6 aylık enflasyon (%) <small>biliyorsanız; boş bırakın</small></label><input type="number" id="alti" placeholder="örn: 10,47" inputmode="decimal"></div>
+<div class="field"><label for="aylik">Aralık 2026 aylık enflasyon tahmini (%) <small>TCMB anketi: %0,79</small></label><input type="number" id="aylik" value="0.79" inputmode="decimal"></div>
+<div class="field"><label for="alti">6 aylık enflasyon (%) <small>biliyorsanız; boş bırakın</small></label><input type="number" id="alti" placeholder="örn: 10,35" inputmode="decimal"></div>
 </div>''',
 js=r'''
-var Q3=0.0829, TS=0.05, TS_ONCEKI=0.07, KIDEM=73729.87;
+var H5=1.0949, TS=0.05, TS_ONCEKI=0.07, KIDEM=73729.87;
 function hesapla(){
   var m=v('maas'); if(!(m>0)) return 'Mevcut aylığınızı girin.';
   var a=v('aylik'); if(isNaN(a)) a=1; if(a<-2||a>10) return 'Aylık enflasyon tahmini −2 ile 10 arasında olmalı.';
-  var h=v('alti'), h2=(h>0)?h/100:(1+Q3)*Math.pow(1+a/100,2)-1, tur=el('tur').value, z, rows=[['Temmuz–Aralık 6 aylık enflasyon',pct(h2*100)]];
+  var h=v('alti'), h2=(h>0)?h/100:H5*(1+a/100)-1, tur=el('tur').value, z, rows=[['Temmuz–Aralık 6 aylık enflasyon',pct(h2*100)]];
   if(tur==='emekli'){ z=h2; rows.push(['Zam yöntemi','6 aylık TÜFE artışı kadar']); }
   else { var fark=Math.max(0,(1+h2)/(1+TS_ONCEKI)-1); z=(1+TS)*(1+fark)-1; rows.push(['Toplu sözleşme zammı (2027 ilk yarı)','%5,00']); rows.push(['Enflasyon farkı',pct(fark*100)]); }
   var y=m*(1+z);
   rows.push(['Toplam zam oranı',pct(z*100),'hl']); rows.push(['Aylık artış',tl(y-m)]); rows.push(['Ocak–Haziran 2027 toplam ek gelir',tl((y-m)*6)]);
   if(tur!=='emekli') rows.push(['Kıdem tazminatı tavanı (Ocak 2027, tahmini)',tl(KIDEM*(1+z))]);
   return {main:['Ocak 2027 tahmini aylık', tl(y)], sub:'%'+num(z*100,2)+' zam ile', rows:rows,
-    note:'Temmuz–Ekim 2026 enflasyonu %8,29 olarak gerçekleşti. Kesin zam oranı, Aralık 2026 enflasyonunun açıklandığı Ocak 2027’nin ilk günlerinde belli olur. En düşük emekli aylığı kanunla ayrıca belirlenir.'};
+    note:'Temmuz–Kasım 2026 enflasyonu %9,49 olarak gerçekleşti. Kesin zam oranı, Aralık 2026 enflasyonunun açıklanacağı 4 Ocak 2027’de belli olur. En düşük emekli aylığı kanunla ayrıca belirlenir.'};
 }''',
 article='''
 <h2 id="nasil">Ocak 2027 zammı nasıl hesaplanır?</h2>
 <p><b>SSK ve Bağ-Kur emeklileri</b> (5510 sayılı Kanun) Ocak ayında, önceki Temmuz–Aralık dönemindeki altı aylık TÜFE artışı kadar zam alır. <b>Memurlar ve memur emeklileri</b> ise 8. Dönem Toplu Sözleşme’ye göre 2027’nin ilk yarısı için <b>%5</b> zam alır; 2026’nın ikinci yarısındaki %7’lik toplu sözleşme zammını aşan enflasyon da <b>enflasyon farkı</b> olarak eklenir.</p>
 <div class="formula">Emekli zammı = (1 + Temmuz) × (1 + Ağustos) × … × (1 + Aralık) − 1<br>Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1<br>Memur zammı = 1,05 × (1 + Enflasyon farkı) − 1</div>
-<div class="example"><p><b>Örnek:</b> Temmuz–Ekim enflasyonu %8,29; Kasım ve Aralık’ta ayda %1 enflasyon olursa altı aylık enflasyon 1,0829 × 1,01 × 1,01 − 1 = <b>%10,47</b> olur. SSK/Bağ-Kur emeklisi %10,47 zam alır. Memurun enflasyon farkı 1,1047 ÷ 1,07 − 1 = %3,24, toplam zammı 1,05 × 1,0324 − 1 = <b>%8,40</b> olur.</p></div>
+<div class="example"><p><b>Örnek:</b> Temmuz–Kasım enflasyonu %9,49 (1,0829 × 1,0111 − 1). Aralık’ta %1 enflasyon olursa altı aylık enflasyon 1,0949 × 1,01 − 1 = <b>%10,58</b> olur. SSK/Bağ-Kur emeklisi %10,58 zam alır. Memurun enflasyon farkı 1,1058 ÷ 1,07 − 1 = %3,35, toplam zammı 1,05 × 1,0335 − 1 = <b>%8,52</b> olur.</p></div>
 
 <h2 id="senaryo">Ocak 2027 zam senaryoları</h2>
-<div class="table-wrap"><table><thead><tr><th>Kasım–Aralık aylık ort.</th><th>6 aylık enflasyon</th><th>Emekli zammı</th><th>Memur zammı</th></tr></thead><tbody>
-<tr><td>%0,3</td><td>%8,94</td><td>%8,94</td><td>%6,91</td></tr>
-<tr><td>%0,6</td><td>%9,60</td><td>%9,60</td><td>%7,55</td></tr>
-<tr><td>%1,0</td><td>%10,47</td><td>%10,47</td><td>%8,41</td></tr>
-
+<div class="table-wrap"><table><thead><tr><th>Aralık 2026 aylık enflasyon</th><th>6 aylık enflasyon</th><th>Emekli zammı</th><th>Memur zammı</th></tr></thead><tbody>
+<tr><td>%0,5</td><td>%10,04</td><td>%10,04</td><td>%7,98</td></tr>
+<tr><td>%0,79 (TCMB anketi)</td><td>%10,35</td><td>%10,35</td><td>%8,29</td></tr>
+<tr><td>%1,2</td><td>%10,80</td><td>%10,80</td><td>%8,73</td></tr>
 </tbody></table></div>
-<p>Kurumların yıl sonu enflasyon tahminleri (OVP %28,4, TCMB Piyasa Katılımcıları Anketi %29,61) Kasım–Aralık için aylık ortalama yaklaşık %0,3–0,8’e işaret ediyor. Ayrıntılı değerlendirme için <a href="/blog/memur-emekli-zammi-ocak-2027.html">Ocak 2027 memur ve emekli zammı</a> yazımıza bakın.</p>
+<p>TCMB’nin Aralık 2026 Piyasa Katılımcıları Anketi’nde Aralık ayı enflasyon beklentisi <b>%0,79</b>, 2026 yıl sonu beklentisi %29,93. Bu beklenti gerçekleşirse SSK ve Bağ-Kur emeklileri <b>%10,35</b>, memur ve memur emeklileri <b>%8,29</b> zam alır. Ayrıntılı değerlendirme için <a href="/blog/memur-emekli-zammi-ocak-2027.html">Ocak 2027 memur ve emekli zammı</a> yazımıza bakın.</p>
 
 <h2 id="takvim">Zam ne zaman kesinleşir?</h2>
 <ul>
-<li><b>3 Kasım 2026:</b> Ekim enflasyonu</li>
-<li><b>3 Aralık 2026:</b> Kasım enflasyonu</li>
-<li><b>Ocak 2027’nin ilk iş günleri:</b> Aralık enflasyonu ve kesin zam oranları</li>
+<li><b>3 Kasım 2026:</b> Ekim enflasyonu %2,58 (Temmuz–Ekim %8,29)</li>
+<li><b>3 Aralık 2026:</b> Kasım enflasyonu %1,11 (Temmuz–Kasım %9,49)</li>
+<li><b>4 Ocak 2027 Pazartesi:</b> Aralık enflasyonu ve kesin zam oranları</li>
 </ul>
 <p>Her veri açıklandığında hesaplayıcıdaki gerçekleşen enflasyon değerini güncelliyoruz. Tüm tarihler için <a href="/ekonomi-takvimi.html">ekonomi takvimine</a> bakın.</p>
 
@@ -894,13 +894,13 @@ article='''
 <p>Kıdem tazminatı tavanı memur maaş katsayısına bağlıdır. Temmuz–Aralık 2026 tavanı 73.729,87 ₺’dir ve Ocak 2027’de memur zammıyla aynı oranda artması beklenir. Memur seçeneğinde hesaplayıcı tahmini yeni tavanı da gösterir; tazminatınızı <a href="/kidem-tazminati-hesaplama.html">kıdem tazminatı hesaplama</a> aracıyla bulabilirsiniz.</p>
 
 <h2 id="dusuk">En düşük emekli aylığı</h2>
-<p>Ekim 2026 itibarıyla en düşük emekli aylığı 23.552 ₺’dir. Bu tutar ayrıca kanunla belirlendiği için Ocak 2027’de yalnızca enflasyon oranında değil, yapılacak yasal düzenlemeye göre artırılabilir.</p>
+<p>Aralık 2026 itibarıyla en düşük emekli aylığı 23.552 ₺’dir. Bu tutar ayrıca kanunla belirlendiği için Ocak 2027’de yalnızca enflasyon oranında değil, yapılacak yasal düzenlemeye göre artırılabilir.</p>
 ''',
 faq=[
-('Ocak 2027 emekli zammı ne kadar olacak?','SSK ve Bağ-Kur emeklilerinin Ocak 2027 zammı Temmuz–Aralık 2026 enflasyonuna eşit olacak. Temmuz–Ekim döneminde enflasyon %8,29 oldu; Kasım–Aralık’ta aylık ortalama %0,3–1 enflasyonla zam yaklaşık %8,9–%10,5 olur.'),
-('Ocak 2027 memur zammı ne kadar olacak?','Memurlar %5 toplu sözleşme zammına ek olarak, altı aylık enflasyonun %7’yi aşan kısmı kadar enflasyon farkı alacak. Mevcut tahminlerle toplam memur zammı yaklaşık %6,9–%8,4 aralığında.'),
+('Ocak 2027 emekli zammı ne kadar olacak?','SSK ve Bağ-Kur emeklilerinin Ocak 2027 zammı Temmuz–Aralık 2026 enflasyonuna eşit olacak. Temmuz–Kasım döneminde enflasyon %9,49 oldu; Aralık’ta TCMB anketindeki %0,79 beklenti gerçekleşirse zam %10,35 olur (Aralık %0,5–1,2 aralığında %10,04–%10,80).'),
+('Ocak 2027 memur zammı ne kadar olacak?','Memurlar %5 toplu sözleşme zammına ek olarak, altı aylık enflasyonun %7’yi aşan kısmı kadar enflasyon farkı alacak. Aralık’ta %0,79 enflasyonla toplam memur zammı %8,29 olur (Aralık %0,5–1,2 aralığında %7,98–%8,73).'),
 ('Memur emeklisinin zammı memurla aynı mı?','Evet. Emekli Sandığı’na tabi memur emeklileri, memurlarla aynı oranda (toplu sözleşme zammı + enflasyon farkı) zam alır.'),
-('Emekli zammı ne zaman yatar?','Kesin oran Ocak 2027’nin ilk iş günlerinde açıklanır; zamlı aylıklar Ocak ayındaki olağan ödeme günlerinde hesaplara yatırılır.'),
+('Emekli zammı ne zaman yatar?','Kesin oran 4 Ocak 2027’de Aralık enflasyonuyla belli olur; zamlı aylıklar Ocak ayındaki olağan ödeme günlerinde hesaplara yatırılır.'),
 ],
 related=['memur-maaslari','ogretmen-maasi','maas-zam-hesaplama','kidem-tazminati-hesaplama','emeklilik-yasi-hesaplama'],
 sources=[('5510 sayılı Sosyal Sigortalar ve GSS Kanunu','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.pdf'),('TÜİK Tüketici Fiyat Endeksi','https://data.tuik.gov.tr/'),('ÇSGB – Kamu Görevlileri Toplu Sözleşmesi','https://www.csgb.gov.tr/')],
@@ -1051,7 +1051,7 @@ related=['fazla-mesai-hesaplama','net-maas-hesaplama','asgari-ucret-hesaplama','
 
 # ═════════════════════════ KONUT KREDİSİ ═════════════════════════
 # Kredi/değer oranları: BDDK 29.01.2026 düzenlemesi (Sabah 31.01.2026, BEMO). 10 milyon TL üzeri kademeler yaklaşık (%20–50 aralığı).
-# Faiz örneği: 16.10.2026 en uygun bankalar aylık %2,87–2,99. Konut kredisinde KKDF ve BSMV yoktur. Tahsis ücreti en fazla binde 5.
+# Faiz örneği: 12.12.2026 en uygun bankalar aylık %2,89–2,99 (Ziraat %2,89; Akbank %2,95; Halkbank, QNB %2,99). Konut kredisinde KKDF ve BSMV yoktur. Tahsis ücreti en fazla binde 5.
 KK_LTV = [(5e6, 0.90, 0.80, 0.70), (7e6, 0.80, 0.70, 0.60), (10e6, 0.70, 0.60, 0.50), (20e6, 0.50, 0.40, 0.30), (1e18, 0.40, 0.30, 0.20)]
 KK_FAIZ = 2.89
 def _kk(x):
@@ -1118,7 +1118,7 @@ article=f'''<h2 id="ltv">Konut kredisi evin yüzde kaçı kadar çekilebilir?</h
 <p>Kendisinin, eşinin veya 18 yaşından küçük çocuğunun üzerine kayıtlı konutu olanlar için bu oranlar daha düşük uygulanır. Örneğin C sınıfı, 4 milyon TL’lik bir ev için en fazla 3,2 milyon TL kredi çekilebilir; kalan 800 bin TL peşinat olarak ödenir.</p>
 
 <h2 id="taksit">Konut kredisi taksit tablosu</h2>
-<p>Aylık %{str(KK_FAIZ).replace(".", ",")} faizle (Ekim 2026’da en uygun bankaların aralığı yaklaşık %2,87–2,99) örnek taksitler:</p>
+<p>Aylık %{str(KK_FAIZ).replace(".", ",")} faizle (12 Aralık 2026’da en uygun bankaların aralığı yaklaşık %2,89–2,99) örnek taksitler:</p>
 {KK_TABLO}
 <p>Konut kredisinde, ihtiyaç ve taşıt kredilerinden farklı olarak <b>KKDF ve BSMV alınmaz</b>; bu yüzden bankanın ilan ettiği faiz oranı doğrudan taksite yansır. Aynı tutar ve faizle ihtiyaç kredisi, vergiler nedeniyle belirgin şekilde daha pahalıya gelir. Diğer kredi türlerini karşılaştırmak için <a href="/kredi-hesaplama.html">kredi hesaplama</a> aracını kullanabilirsiniz.</p>
 

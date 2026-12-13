@@ -15,12 +15,23 @@ U = {
     'teknisyen': ('Teknisyen, lise mezunu (11/1)', 75911), 'muhendis': ('Mühendis (1/4)', 109219),
     'vaiz': ('Vaiz (1/4)', 87016), 'avukat': ('Avukat (1/4)', 102168),
 }
+# Temmuz–Kasım 2026 TÜFE birikimi %9,49 (TÜİK, 3 Aralık 2026). Kalan tek bilinmeyen Aralık aylık enflasyonu (4 Ocak 2027'de açıklanır).
+# Senaryolar: %0,5 / %0,79 (TCMB Aralık 2026 Piyasa Katılımcıları Anketi) / %1,2. GÜNCELLEME 4 Ocak: H5 yerine kesin 6 aylık oran.
+H5 = 1.0949
+ARA = (0.5, 0.79, 1.2)
 def _z(a):
-    h = 1.0829 * (1 + a / 100) ** 2 - 1
+    h = H5 * (1 + a / 100) - 1
     return 1.05 * (1 + max(0.0, (1 + h) / 1.07 - 1)) - 1
+def _h(a):
+    return H5 * (1 + a / 100) - 1
+def _p(x, d=2):
+    return f'%{x * 100:.{d}f}'.replace('.', ',')
 
 
-SC = [(a, _z(a)) for a in (0.3, 0.6, 1.0)]  # Kasım–Aralık aylık ort. enflasyon → Ocak 2027 memur zammı (hesaplayıcıyla aynı formül)
+SC = [(a, _z(a)) for a in ARA]  # Aralık aylık enflasyon → Ocak 2027 memur zammı (hesaplayıcıyla aynı formül)
+_ZLO, _ZMID, _ZHI = SC[0][1], SC[1][1], SC[2][1]
+def _aralik(m):
+    return f'{tl(round(m * (1 + _ZLO), -2))}–{tl(round(m * (1 + _ZHI), -2))}'
 
 
 def tl(x):
@@ -32,21 +43,21 @@ def form(keys):
     return f'''<div class="form-grid">
 <div class="field full"><label for="unvan">Unvan</label><select id="unvan">{opts}<option value="0">Diğer / kendi maaşımı gireceğim</option></select></div>
 <div class="field"><label for="maas">Mevcut Net Maaşınız (₺) <small>bordronuzdaki tutar; boş bırakırsanız örnek maaş kullanılır</small></label><input type="number" id="maas" placeholder="örn: 85.000" inputmode="decimal"></div>
-<div class="field"><label for="aylik">Kasım–Aralık aylık ort. enflasyon tahmini (%)</label><input type="number" id="aylik" value="0.6" inputmode="decimal"></div>
+<div class="field"><label for="aylik">Aralık 2026 aylık enflasyon tahmini (%) <small>TCMB anketi: %0,79</small></label><input type="number" id="aylik" value="0.79" inputmode="decimal"></div>
 </div>'''
 
 
 JS = r'''
-var Q3=0.0829, TS=0.05, ONCEKI=0.07;
-function zam(a){var h=(1+Q3)*Math.pow(1+a/100,2)-1, f=Math.max(0,(1+h)/(1+ONCEKI)-1); return {h:h,f:f,z:(1+TS)*(1+f)-1};}
+var H5=1.0949, TS=0.05, ONCEKI=0.07;
+function zam(a){var h=H5*(1+a/100)-1, f=Math.max(0,(1+h)/(1+ONCEKI)-1); return {h:h,f:f,z:(1+TS)*(1+f)-1};}
 function hesapla(){
   var m=v('maas'); if(!(m>0)) m=parseFloat(el('unvan').value); if(!(m>0)) return 'Mevcut net maaşınızı girin.';
   var a=v('aylik'); if(isNaN(a)) a=1; if(a<-2||a>10) return 'Aylık enflasyon tahmini −2 ile 10 arasında olmalı.';
-  var r=zam(a), lo=zam(0.3), hi=zam(1.0), y=m*(1+r.z);
+  var r=zam(a), lo=zam(0.5), hi=zam(1.2), y=m*(1+r.z);
   return {main:['Ocak 2027 tahmini net maaş', tl(y)], sub:'%'+num(r.z*100,2)+' zamla (Temmuz–Aralık 2026 maaşı: '+tl(m)+')',
     rows:[['6 aylık enflasyon (Temmuz–Aralık)',pct(r.h*100)],['Toplu sözleşme zammı','%5,00'],['Enflasyon farkı',pct(r.f*100)],['Toplam zam',pct(r.z*100),'hl'],
-          ['Aylık artış',tl(y-m)],['Düşük senaryo (aylık %0,3 enflasyon)',tl(m*(1+lo.z))],['Yüksek senaryo (aylık %1,0 enflasyon)',tl(m*(1+hi.z))]],
-    note:'Temmuz–Ekim 2026 enflasyonu %8,29 olarak gerçekleşti. Kesin zam Aralık enflasyonunun açıklandığı Ocak 2027’nin ilk günlerinde belli olur. Aile yardımı, ek ders, nöbet ve döner sermaye ödemeleri hesaba dahil değildir.'};
+          ['Aylık artış',tl(y-m)],['Düşük senaryo (Aralık %0,5 enflasyon)',tl(m*(1+lo.z))],['Yüksek senaryo (Aralık %1,2 enflasyon)',tl(m*(1+hi.z))]],
+    note:'Temmuz–Kasım 2026 enflasyonu %9,49 olarak gerçekleşti. Kesin zam, Aralık enflasyonunun açıklanacağı 4 Ocak 2027’de belli olur. Aile yardımı, ek ders, nöbet ve döner sermaye ödemeleri hesaba dahil değildir.'};
 }'''
 
 
@@ -56,12 +67,9 @@ def ocak_table(keys):
     return f'<div class="table-wrap"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
 
 
-SCEN = '''<div class="table-wrap"><table><thead><tr><th>Kasım–Aralık aylık ort. enflasyon</th><th>6 aylık enflasyon</th><th>Enflasyon farkı</th><th>Ocak 2027 memur zammı</th></tr></thead><tbody>
-<tr><td>%0,3</td><td>%8,94</td><td>%1,82</td><td>%6,91</td></tr>
-<tr><td>%0,6</td><td>%9,60</td><td>%2,43</td><td>%7,55</td></tr>
-<tr><td>%1,0</td><td>%10,47</td><td>%3,24</td><td>%8,41</td></tr>
-
-</tbody></table></div>'''
+SCEN = ('<div class="table-wrap"><table><thead><tr><th>Aralık 2026 aylık enflasyon</th><th>6 aylık enflasyon</th><th>Enflasyon farkı</th><th>Ocak 2027 memur zammı</th></tr></thead><tbody>'
+        + ''.join(f'<tr><td>{_p(a / 100, 2 if a == 0.79 else 1)}{" (TCMB anketi)" if a == 0.79 else ""}</td><td>{_p(_h(a))}</td><td>{_p((1 + _h(a)) / 1.07 - 1)}</td><td><b>{_p(z)}</b></td></tr>' for a, z in SC)
+        + '</tbody></table></div>')
 
 NOTE = '<p><small>Tablolardaki tutarlar, basında yayımlanan Temmuz 2026 memur maaş tablolarından alınmıştır (Ocak 2026 maaşlarına %13,52 Temmuz zammı uygulanmış). Aile yardımı, ek ders, nöbet, döner sermaye ve bölgesel ödemeler hariçtir; derece, kademe, hizmet yılı ve kuruma göre değişir. Kendi bordronuzdaki tutarı hesaplayıcıya girerek kişisel sonucunuzu görebilirsiniz.</small></p>'
 
@@ -81,14 +89,14 @@ lead='14 unvanın Temmuz–Aralık 2026 maaşını ve Ocak 2027 zammıyla tahmin
 button='Ocak 2027 Maaşını Hesapla',
 form=form(ALL), js=JS,
 article=f'''
-<p><b>Kısa cevap:</b> Temmuz–Aralık 2026 döneminde örnek maaşlar 1/4 öğretmen için <b>83.287 ₺</b>, 8/1 polis memuru için <b>92.652 ₺</b>, 5/1 hemşire için <b>84.879 ₺</b>, 1/4 uzman doktor için <b>170.764 ₺</b>’dir. Ocak 2027’de memurlar %5 toplu sözleşme zammı ve enflasyon farkıyla yaklaşık <b>%5,5–%8</b> zam alacak.</p>
+<p><b>Kısa cevap:</b> Temmuz–Aralık 2026 döneminde örnek maaşlar 1/4 öğretmen için <b>83.287 ₺</b>, 8/1 polis memuru için <b>92.652 ₺</b>, 5/1 hemşire için <b>84.879 ₺</b>, 1/4 uzman doktor için <b>170.764 ₺</b>’dir. Ocak 2027’de memurlar %5 toplu sözleşme zammı ve enflasyon farkıyla yaklaşık <b>{_p(_ZLO, 1)}–{_p(_ZHI, 1)}</b> zam alacak (Aralık beklentisiyle {_p(_ZMID)}).</p>
 
 <h2 id="tablo">Memur maaşları tablosu: Temmuz 2026 ve Ocak 2027 tahmini</h2>
 {ocak_table(ALL)}
 {NOTE}
 
 <h2 id="zam">Ocak 2027 memur zammı ne kadar olacak?</h2>
-<p>8. Dönem Toplu Sözleşme’ye göre memurlar 2027’nin ilk yarısında <b>%5</b> zam alır. 2026’nın ikinci yarısındaki %7’lik zam, Temmuz–Aralık enflasyonunun altında kalırsa aradaki fark <b>enflasyon farkı</b> olarak Ocak maaşına eklenir. Temmuz–Ekim döneminde enflasyon %8,29 oldu; zam oranını Ekim, Kasım ve Aralık enflasyonu belirleyecek:</p>
+<p>8. Dönem Toplu Sözleşme’ye göre memurlar 2027’nin ilk yarısında <b>%5</b> zam alır. 2026’nın ikinci yarısındaki %7’lik zam, Temmuz–Aralık enflasyonunun altında kalırsa aradaki fark <b>enflasyon farkı</b> olarak Ocak maaşına eklenir. Temmuz–Kasım döneminde enflasyon <b>%9,49</b> oldu; zam oranını artık yalnızca 4 Ocak 2027’de açıklanacak Aralık enflasyonu belirleyecek. Merkez Bankası Piyasa Katılımcıları Anketi’nde Aralık beklentisi aylık %0,79:</p>
 {SCEN}
 <p>Senaryoların ayrıntılı açıklaması için <a href="/blog/memur-emekli-zammi-ocak-2027.html">Ocak 2027 memur ve emekli zammı</a> yazımıza, emekliler için <a href="/memur-emekli-zammi-hesaplama.html">memur ve emekli zammı hesaplama</a> aracına bakabilirsiniz.</p>
 
@@ -117,7 +125,7 @@ article=f'''
 </ul>
 ''',
 faq=[
-('Ocak 2027 memur maaşları ne kadar olacak?','Ocak 2027’de memurlar %5 toplu sözleşme zammı ve enflasyon farkı alacak. Kasım–Aralık enflasyonuna göre toplam zammın yaklaşık %6,9–%8,4 olması bekleniyor. Örneğin Temmuz 2026’da 83.287 ₺ olan 1/4 öğretmen maaşı %7,55 zamla yaklaşık 89.600 ₺ olur.'),
+('Ocak 2027 memur maaşları ne kadar olacak?',f'Ocak 2027’de memurlar %5 toplu sözleşme zammı ve enflasyon farkı alacak. Temmuz–Kasım enflasyonu %9,49 gerçekleşti; Aralık enflasyonuna göre toplam zam yaklaşık {_p(_ZLO, 1)}–{_p(_ZHI, 1)} olacak. Örneğin Temmuz 2026’da 83.287 ₺ olan 1/4 öğretmen maaşı, Aralık beklentisiyle ({_p(_ZMID)}) yaklaşık {tl(round(83287 * (1 + _ZMID), -2))} ₺ olur.'),
 ('En düşük memur maaşı ne kadar?','Tablodaki unvanlar arasında en düşük maaş 9/1 derecedeki üniversite mezunu memur için 73.103 ₺’dir. Lise mezunu ve daha düşük derecede başlayan bazı kadrolarda maaş daha düşük olabilir.'),
 ('Memur maaşları ne zaman yatar?','Memur maaşları her ayın 15’inde peşin ödenir. Ocak 2027 zamlı maaşı 15 Ocak 2027’de yatacak.'),
 ('Memur maaş katsayısı ne kadar?','Temmuz–Aralık 2026 döneminde aylık katsayı 1,575512, taban aylık katsayısı 25,794915, yan ödeme katsayısı 0,499649’dur. Ocak 2027 katsayıları zam oranı belli olduğunda yeniden belirlenecek.'),
@@ -161,7 +169,7 @@ article=f'''
 <p>Diğer unvanlarla karşılaştırma için <a href="/memur-maaslari.html">memur maaşları tablosuna</a>, net maaşınızın kesinti dökümü için <a href="/net-maas-hesaplama.html">net maaş hesaplama</a> aracına bakabilirsiniz.</p>
 ''',
 faq=[
-('Öğretmen maaşı 2027’de ne kadar olacak?','Temmuz 2026’da 83.287 ₺ olan 1/4 öğretmen maaşı, Ocak 2027’de beklenen %6,9–%8,4 zamla yaklaşık 89.100–90.300 ₺ olur. Kesin tutar Aralık enflasyonuyla belli olacak.'),
+('Öğretmen maaşı 2027’de ne kadar olacak?',f'Temmuz 2026’da 83.287 ₺ olan 1/4 öğretmen maaşı, Ocak 2027’de beklenen {_p(_ZLO, 1)}–{_p(_ZHI, 1)} zamla yaklaşık {_aralik(83287)} ₺ olur. Kesin tutar 4 Ocak 2027’de Aralık enflasyonuyla belli olacak.'),
 ('Uzman öğretmen maaşı ne kadar?','Temmuz–Aralık 2026 döneminde 1/4 derecedeki uzman öğretmenin maaşı 92.200 ₺’dir; aynı derecedeki öğretmenden aylık yaklaşık 8.900 ₺ fazladır.'),
 ('Ek ders ücreti 2026’da ne kadar?','Temmuz–Aralık 2026 döneminde gündüz ek ders ücreti brüt 220,57 ₺ (140 × 1,575512), gece ek ders ücreti brüt 236,33 ₺’dir. Net tutar vergi dilimine göre değişir.'),
 ('Yeni atanan öğretmen maaşı ne kadar?','Yeni atanan öğretmenler genellikle 9. dereceden başlar ve maaşları 1/4 derecedeki öğretmenden daha düşüktür. Kesin tutar için bordrodaki net maaşınızı hesaplayıcıya girebilirsiniz.'),
@@ -207,7 +215,7 @@ article=f'''
 <p>Diğer unvanlarla karşılaştırma için <a href="/memur-maaslari.html">memur maaşları tablosuna</a> bakabilirsiniz.</p>
 ''',
 faq=[
-('Polis maaşı 2027’de ne kadar olacak?','Temmuz 2026’da 92.652 ₺ olan 8/1 polis memuru maaşı, Ocak 2027’de beklenen %6,9–%8,4 zamla yaklaşık 99.100–100.400 ₺ olur.'),
+('Polis maaşı 2027’de ne kadar olacak?',f'Temmuz 2026’da 92.652 ₺ olan 8/1 polis memuru maaşı, Ocak 2027’de beklenen {_p(_ZLO, 1)}–{_p(_ZHI, 1)} zamla yaklaşık {_aralik(92652)} ₺ olur.'),
 ('Başkomiser maaşı ne kadar?','Temmuz–Aralık 2026 döneminde 3/1 derecedeki başkomiserin maaşı 101.276 ₺’dir.'),
 ('Yeni başlayan polis maaşı ne kadar?','Yeni başlayan polis memurları daha düşük derecede göreve başladığı için maaşları 8/1 derecedeki polis memurundan bir miktar düşüktür. Kesin tutar için ilk bordronuzu hesaplayıcıya girebilirsiniz.'),
 ('Polis maaşları ne zaman yatar?','Polis maaşları diğer memurlar gibi her ayın 15’inde peşin ödenir.'),
@@ -247,7 +255,7 @@ article=f'''
 <p>Diğer sağlık çalışanlarının maaşları için <a href="/doktor-maasi.html">doktor maaşı</a>, tüm unvanlar için <a href="/memur-maaslari.html">memur maaşları tablosuna</a> bakabilirsiniz.</p>
 ''',
 faq=[
-('Hemşire maaşı 2027’de ne kadar olacak?','Temmuz 2026’da 84.879 ₺ olan 5/1 hemşire maaşı, Ocak 2027’de beklenen %6,9–%8,4 zamla yaklaşık 90.800–92.000 ₺ olur. Döner sermaye ve nöbet ücretleri buna ayrıca eklenir.'),
+('Hemşire maaşı 2027’de ne kadar olacak?',f'Temmuz 2026’da 84.879 ₺ olan 5/1 hemşire maaşı, Ocak 2027’de beklenen {_p(_ZLO, 1)}–{_p(_ZHI, 1)} zamla yaklaşık {_aralik(84879)} ₺ olur. Döner sermaye ve nöbet ücretleri buna ayrıca eklenir.'),
 ('Hemşirelere döner sermaye ne kadar ödenir?','Döner sermaye ek ödemesi hastanenin gelirine, birime ve performans puanına göre her ay değişir; sabit bir tutarı yoktur.'),
 ('Yeni atanan hemşire maaşı ne kadar?','Yeni atanan hemşireler daha düşük derecede başladığı için maaşları 5/1 derecedeki hemşireden düşüktür. Kendi bordronuzdaki net tutarla Ocak 2027 maaşınızı hesaplayabilirsiniz.'),
 ('Hemşire maaşları ne zaman yatar?','Kamuda çalışan hemşirelerin maaşı her ayın 15’inde peşin ödenir; döner sermaye ek ödemesi ise kurumun belirlediği tarihte ayrıca yatar.'),
@@ -287,7 +295,7 @@ article=f'''
 <p>Diğer sağlık çalışanları için <a href="/hemsire-maasi.html">hemşire maaşı</a>, tüm unvanlar için <a href="/memur-maaslari.html">memur maaşları tablosuna</a> bakabilirsiniz.</p>
 ''',
 faq=[
-('Doktor maaşı 2027’de ne kadar olacak?','Temmuz 2026’da 170.764 ₺ olan 1/4 uzman doktor maaşı, Ocak 2027’de beklenen %6,9–%8,4 zamla yaklaşık 182.700–185.100 ₺ olur. Döner sermaye ek ödemesi bu tutara ayrıca eklenir.'),
+('Doktor maaşı 2027’de ne kadar olacak?',f'Temmuz 2026’da 170.764 ₺ olan 1/4 uzman doktor maaşı, Ocak 2027’de beklenen {_p(_ZLO, 1)}–{_p(_ZHI, 1)} zamla yaklaşık {_aralik(170764)} ₺ olur. Döner sermaye ek ödemesi bu tutara ayrıca eklenir.'),
 ('Profesör maaşı ne kadar?','Temmuz–Aralık 2026 döneminde 1/4 derecedeki profesörün maaşı 153.353 ₺’dir.'),
 ('Asistan doktor (araştırma görevlisi) maaşı ne kadar?','Temmuz–Aralık 2026 döneminde 7/1 derecedeki araştırma görevlisinin maaşı 102.813 ₺’dir; nöbet ücretleri ayrıca ödenir.'),
 ('Doktor maaşına döner sermaye dahil mi?','Tablodaki tutarlara döner sermaye dahil değildir. Döner sermaye ek ödemesi hastanenin gelirine ve hekimin performansına göre her ay değişir.'),
@@ -333,7 +341,7 @@ article=f'''
 <p>Diğer unvanlarla karşılaştırma için <a href="/memur-maaslari.html">memur maaşları tablosuna</a> bakabilirsiniz.</p>
 ''',
 faq=[
-('Kamuda mühendis maaşı 2027’de ne kadar olacak?','Temmuz 2026’da 109.219 ₺ olan 1/4 derecedeki mühendis maaşı, Ocak 2027’de beklenen %6,9–%8,4 zamla yaklaşık 116.900–118.400 ₺ olur.'),
+('Kamuda mühendis maaşı 2027’de ne kadar olacak?',f'Temmuz 2026’da 109.219 ₺ olan 1/4 derecedeki mühendis maaşı, Ocak 2027’de beklenen {_p(_ZLO, 1)}–{_p(_ZHI, 1)} zamla yaklaşık {_aralik(109219)} ₺ olur.'),
 ('Yeni başlayan mühendis maaşı ne kadar?','Kamuda yeni başlayan mühendisler genellikle 9. dereceden başladığı için maaşları 1/4 derecedeki mühendisten daha düşüktür. Kendi bordronuzdaki net tutarla Ocak 2027 maaşınızı hesaplayabilirsiniz.'),
 ('Teknisyen maaşı ne kadar?','Temmuz–Aralık 2026 döneminde lise mezunu 11/1 derecedeki teknisyenin maaşı 75.911 ₺’dir.'),
 ('Mühendis maaşı memurdan neden yüksek?','Mühendisler Teknik Hizmetler Sınıfı’nda yer alır; bu sınıfta ek gösterge ve özel hizmet tazminatı oranları genel idare hizmetlerine göre yüksektir.'),
@@ -346,7 +354,7 @@ sources=SOURCES,
 # 7179 sayılı Askeralma Kanunu m.9: bedel = 300.000 gösterge × memur aylık katsayısı (17.04.2026 öncesi 240.000 gösterge);
 # yoklama kaçağı/bakaya ek bedeli: her ay için 3.500 gösterge × katsayı (1–30 gün bir ay). Temmuz–Aralık 2026 katsayısı 1,575512 (MSB duyurusu 472.653,60 TL).
 BED_G, BED_EK, BED_K = 300000, 3500, 1.575512
-BED_SEN = [('Düşük senaryo (%6,91 zam)', 0.0691), ('Orta senaryo (%7,55 zam)', 0.0755), ('Yüksek senaryo (%8,41 zam)', 0.0841)]
+BED_SEN = [(f'Düşük senaryo ({_p(_ZLO)} zam)', round(_ZLO, 4)), (f'Orta senaryo ({_p(_ZMID)} zam)', round(_ZMID, 4)), (f'Yüksek senaryo ({_p(_ZHI)} zam)', round(_ZHI, 4))]
 def _b2(x):
     return f'{x:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
 BED_TABLO = ('<div class="table-wrap"><table><thead><tr><th>Dönem</th><th>Memur aylık katsayısı</th><th>Bedelli askerlik ücreti</th></tr></thead><tbody>'

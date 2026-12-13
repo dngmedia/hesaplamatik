@@ -1,11 +1,12 @@
 """2027 sezon araçları. Asgari ücret açıklandığında: RESMI_BRUT doldurulur, başlık/açıklama 'belli oldu' olarak güncellenir.
-Kaynak oranlar blog/asgari-ucret-2027.html ile aynıdır (TÜİK, OVP, TCMB Piyasa Katılımcıları Anketi, Eylül 2026).
+Kaynak oranlar blog/asgari-ucret-2027.html ile aynıdır (TÜİK, OVP, TCMB Piyasa Katılımcıları Anketi, Aralık 2026).
+Süreç (13.12.2026): komisyon 1. toplantı 9 Aralık (TÜRK-İŞ katılmadı), 2. toplantı 15 Aralık; TÜRK-İŞ talebi net 46.000 TL (resmî değil).
 """
 TOOLS = []
 
 BRUT26 = 33030.00
 NET26 = 28075.50
-SC = [('2026 zammıyla aynı', 27.0), ('OVP 2026 yıl sonu enflasyon tahmini', 28.4), ('TCMB Piyasa Katılımcıları Anketi (Eylül)', 29.61),
+SC = [('2026 zammıyla aynı', 27.0), ('OVP 2026 yıl sonu enflasyon tahmini', 28.4), ('TCMB Piyasa Katılımcıları Anketi (Aralık)', 29.93),
       ('Finansal Kurumlar Birliği tahmini', 30.39), ('Enflasyonun 5 puan üstü', 35.0)]
 
 
@@ -53,24 +54,25 @@ slug='asgari-ucret-2027-hesaplama', name='Asgari Ücret 2027 Hesaplama', cat='ma
 title='Asgari Ücret 2027 Hesaplama – Zamlı Net Maaş Ne Olur? | Hesaplarsın',
 desc='Asgari ücret 2027’de %27, %28,4 veya %30 zamla ne kadar olur? Zam oranını seçin; brüt, net, işveren maliyeti ve saatlik ücreti anında görün.',
 h1='📈 Asgari Ücret 2027 Zam Hesaplama',
-lead='2027 asgari ücreti Aralık 2026’da açıklanacak. Beklenen zam oranlarından birini seçin ya da kendi tahmininizi girin; yeni brüt ve net asgari ücreti, işverene maliyeti, saatlik ve fazla mesai ücretini hemen görün.',
+lead='2027 asgari ücreti henüz açıklanmadı: Asgari Ücret Tespit Komisyonu 9 Aralık’ta ilk kez toplandı, ikinci toplantı 15 Aralık’ta. Karar Aralık sonuna kadar bekleniyor. Beklenen zam oranlarından birini seçin ya da kendi tahmininizi girin; yeni brüt ve net asgari ücreti, işverene maliyeti, saatlik ve fazla mesai ücretini hemen görün.',
 card_title='2027 Asgari Ücret Senaryo Hesaplayıcı', button='Hesapla',
 form=FORM, js=JS,
 article=f'''<h2 id="senaryolar">2027 asgari ücret senaryoları</h2>
-<p>Asgari ücret artışının sabit bir formülü yoktur, ancak Asgari Ücret Tespit Komisyonu kararlarında yıl sonu enflasyon tahmini temel referanstır. Ekim 2026’da yıllık enflasyon %29,77, yılın ilk 10 ayındaki enflasyon %27,53 oldu (TÜİK, 3 Kasım 2026). Orta Vadeli Program 2026 yıl sonu enflasyonunu %28,4 olarak öngörüyor. Bu verilere göre farklı artış oranlarında 2027 asgari ücreti:</p>
+<p>Asgari ücret artışının sabit bir formülü yoktur, ancak Asgari Ücret Tespit Komisyonu kararlarında yıl sonu enflasyon tahmini temel referanstır. Kasım 2026’da yıllık enflasyon %30,08, yılın ilk 11 ayındaki enflasyon %28,94 oldu (TÜİK, 3 Aralık 2026). TCMB’nin Aralık 2026 Piyasa Katılımcıları Anketi’nde 2026 yıl sonu enflasyon beklentisi %29,93; Orta Vadeli Program ise %28,4 öngörüyordu. Bu verilere göre farklı artış oranlarında 2027 asgari ücreti:</p>
 {TABLO}
-<p>Kurumların tahminleri %28 ile %30,4 arasında yoğunlaşıyor; bu aralıkta net asgari ücret yaklaşık <strong>36.000–36.600 ₺</strong> olur.</p>
+<p>Kurumların tahminleri %28 ile %30,4 arasında yoğunlaşıyor; bu aralıkta net asgari ücret yaklaşık <strong>36.000–36.600 ₺</strong> olur. İşçi tarafını temsil eden TÜRK-İŞ ise 2027 için <strong>net 46.000 ₺</strong> talep ettiğini açıkladı; bu, 2026 net asgari ücretine göre yaklaşık %63,8 artış demek. Bu rakam bir taleptir, komisyonun kararı değildir.</p>
 <h2 id="nasil">Net asgari ücret nasıl hesaplanır?</h2>
 <p>Brüt asgari ücretten %14 SGK işçi payı ve %1 işsizlik sigortası primi kesilir. Asgari ücrete isabet eden gelir vergisi ve damga vergisi 2022’den beri istisna olduğundan başka kesinti yapılmaz. Bu yüzden net asgari ücret, brütün tam %85’idir: 2026’da 33.030 ₺ brüt → 28.075,50 ₺ net.</p>
 <h2 id="ne-zaman">2027 asgari ücreti ne zaman açıklanacak?</h2>
-<p>Komisyonun Aralık 2026’nın ilk haftalarında toplanması ve yeni rakamın Aralık sonunda açıklanması bekleniyor. 2026 asgari ücreti 23 Aralık 2025’te açıklanmıştı. Yeni tutar 1 Ocak 2027’den itibaren geçerli olur. Açıklandığı gün bu sayfadaki hesaplayıcı resmî rakamla güncellenecek. Beklentilerin ayrıntısı için <a href="https://hesaplarsin.com/blog/asgari-ucret-2027.html">Asgari Ücret 2027 Ne Kadar Olacak?</a> yazımıza bakabilirsiniz.</p>
+<p>Asgari Ücret Tespit Komisyonu 2027 için ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026 Salı</b> günü Çalışma ve Sosyal Güvenlik Bakanlığı’nda yapılacak. Kararın Aralık sonuna kadar açıklanması bekleniyor; 2026 asgari ücreti de geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Komisyon oy çokluğuyla karar aldığı için TÜRK-İŞ’in katılmaması kararı engellemez. Yeni tutar 1 Ocak 2027’den itibaren geçerli olur. Açıklandığı gün bu sayfadaki hesaplayıcı resmî rakamla güncellenecek. Beklentilerin ayrıntısı için <a href="https://hesaplarsin.com/blog/asgari-ucret-2027.html">Asgari Ücret 2027 Ne Kadar Olacak?</a> yazımıza bakabilirsiniz.</p>
 <h2 id="etki">Asgari ücretteki artış başka neleri değiştirir?</h2>
 <ul><li><strong>İşsizlik maaşı tavanı:</strong> Brüt asgari ücretin %80’i olduğu için asgari ücretle birlikte artar.</li>
 <li><strong>Fazla mesai ve saatlik ücret:</strong> Brüt ücretin 225’e bölünmesiyle bulunur; asgari ücretli çalışanın mesai ücreti doğrudan yükselir.</li>
 <li><strong>Gelir vergisi istisnası:</strong> Asgari ücretin üzerindeki maaşlarda da asgari ücrete isabet eden vergi kadar indirim uygulandığından, tüm çalışanların net maaşı etkilenir.</li>
 <li><strong>SGK prim tabanı ve tavanı:</strong> Prim tabanı brüt asgari ücrete eşittir, tavan da ona bağlı olarak belirlenir; Bağ-Kur ve isteğe bağlı sigorta primleri de buna göre artar.</li></ul>
 <p>Mevcut 2026 rakamlarıyla hesap için <a href="https://hesaplarsin.com/asgari-ucret-hesaplama.html">Asgari Ücret 2026 hesaplama</a>, kendi maaşınızın net karşılığı için <a href="https://hesaplarsin.com/net-maas-hesaplama.html">net maaş hesaplama</a> aracını kullanabilirsiniz.</p>''',
-faq=[('2027 asgari ücret ne kadar olacak?', 'Henüz açıklanmadı. Kurumların enflasyon tahminlerine göre zam %28–30,4 aralığında beklenirse net asgari ücret yaklaşık 36.000–36.600 ₺ olur. Kesin rakam Aralık 2026 sonunda açıklanacak.'),
+faq=[('2027 asgari ücret ne kadar olacak?', 'Henüz açıklanmadı. Kurumların enflasyon tahminlerine göre zam %28–30,4 aralığında olursa net asgari ücret yaklaşık 36.000–36.600 ₺ olur. TÜRK-İŞ net 46.000 ₺ talep etti; bu bir taleptir. Kesin rakam Aralık 2026 sonuna kadar açıklanacak.'),
+     ('Asgari ücret toplantısı ne zaman?', 'Asgari Ücret Tespit Komisyonu ilk toplantısını 9 Aralık 2026’da yaptı, ikinci toplantı 15 Aralık 2026 Salı günü. TÜRK-İŞ ilk toplantıya katılmadı. Kararın Aralık sonuna kadar açıklanması bekleniyor.'),
      ('Asgari ücret %30 zam alırsa net ne olur?', 'Brüt asgari ücret 33.030 ₺ × 1,30 = 42.939 ₺ olur; %15 işçi kesintisi sonrası net 36.498,15 ₺ eder.'),
      ('2027’de asgari ücrete ara zam yapılacak mı?', 'Son yıllarda ara zam yapılmadı; 2024, 2025 ve 2026’da asgari ücret yılda bir kez belirlendi. Hükümetin enflasyonla mücadele programı nedeniyle 2027’de de yalnızca Ocak zammı yapılması bekleniyor.'),
      ('Asgari ücretin işverene maliyeti ne kadar?', 'İşveren brüt ücretin üzerine %21,75 SGK payı (prim teşvikiyle %19,75) ve %2 işsizlik sigortası payı öder. 2026’da teşvikli maliyet yaklaşık 40.214 ₺’dir.')],
@@ -156,13 +158,16 @@ badges=['✓ Ücretsiz', '2026 Stopaj Oranları', 'Temettü Dahil'],
 # Kaynaklar (24 Ekim 2026 kontrol): Ocak 2026 SSK/Bağ-Kur zammı %12,19; Temmuz 2026 SSK/Bağ-Kur zammı %17,76 (Ocak–Haziran 6 aylık TÜFE);
 # memur emeklisi Temmuz 2026 %13,52; en düşük emekli aylığı 20.000 → 23.552 ₺ (7590 sayılı Kanun, Temmuz 2026);
 # 65 yaş aylığı 7.257 ₺, engelli aylığı 5.793 / 8.690 ₺ (Temmuz 2026); bayram ikramiyesi 4.000 ₺.
-# Temmuz–Ekim 2026 TÜFE: %8,29 (Q3 %5,57 × Ekim %2,58) (memur-emekli-zammi-hesaplama ile aynı). GÜNCELLEME: Q3_26 → Ekim/Kasım verisiyle.
-Q3_26 = 8.29
+# Temmuz–Kasım 2026 TÜFE: %9,49 (Temmuz–Ekim %8,29 × Kasım %1,11; TÜİK 3 Aralık 2026). Aralık beklentisi %0,79 (TCMB PKA, Aralık 2026).
+# GÜNCELLEME 4 Ocak 2027: Aralık TÜFE açıklanınca kesin 6 aylık oran.
+H5_26 = 9.49
+assert abs(1.0829 * 1.0111 - 1 - 0.0949) < 0.00005
+ARA = (0.5, 0.79, 1.2)
 EN_DUSUK = 23552
 
 
 def _alti(a):
-    return ((1 + Q3_26 / 100) * (1 + a / 100) ** 2 - 1) * 100
+    return ((1 + H5_26 / 100) * (1 + a / 100) - 1) * 100
 
 
 def _memur(h):
@@ -171,31 +176,31 @@ def _memur(h):
 
 
 EM_TABLO = ('<div class="table-wrap"><table><thead><tr><th>Şu anki aylık</th>'
-            + ''.join(f'<th>Kasım–Aralık ayda %{tr(a, 1)} (zam %{tr(_alti(a))})</th>' for a in (0.3, 0.6, 1.0))
+            + ''.join(f'<th>Aralık %{tr(a, 2 if a == 0.79 else 1)}{" (TCMB anketi)" if a == 0.79 else ""} → zam %{tr(_alti(a))}</th>' for a in ARA)
             + '</tr></thead><tbody>'
-            + ''.join('<tr><td>' + tr(m, 0) + ' ₺</td>' + ''.join(f'<td>{tr(max(m * (1 + _alti(a) / 100), 0), 0)} ₺</td>' for a in (0.3, 0.6, 1.0)) + '</tr>'
+            + ''.join('<tr><td>' + tr(m, 0) + ' ₺</td>' + ''.join(f'<td>{tr(max(m * (1 + _alti(a) / 100), 0), 0)} ₺</td>' for a in ARA) + '</tr>'
                       for m in (23552, 25000, 30000, 35000, 40000, 50000))
             + '</tbody></table></div>')
 
 EM_FORM = '''<div class="form-grid">
 <div class="field"><label for="tur">Emeklilik türü</label><select id="tur"><option value="ssk">SSK emeklisi (4A)</option><option value="bagkur">Bağ-Kur emeklisi (4B)</option><option value="memur">Memur emeklisi (4C, Emekli Sandığı)</option></select></div>
 <div class="field"><label for="maas">Şu an aldığınız aylık (₺)</label><input type="number" id="maas" placeholder="örn: 30.000" inputmode="decimal"></div>
-<div class="field"><label for="aylik">Kasım–Aralık aylık ortalama enflasyon tahmini (%)</label><input type="number" id="aylik" value="0.6" inputmode="decimal"></div>
+<div class="field"><label for="aylik">Aralık 2026 aylık enflasyon tahmini (%) <small>TCMB anketi: %0,79</small></label><input type="number" id="aylik" value="0.79" inputmode="decimal"></div>
 <div class="field full"><label class="chk"><input type="checkbox" id="taban"> En düşük emekli aylığını (23.552 ₺) alıyorum</label></div>
 </div>'''
 
 EM_JS = r'''
-var Q3=0.0829, EN_DUSUK=23552;
+var H5=1.0949, EN_DUSUK=23552;
 function hesapla(){
   var tur=el('tur').value, taban=checked('taban'), m=taban?EN_DUSUK:v('maas');
   if(!(m>0)) return 'Şu an aldığınız aylığı girin.';
   var a=v('aylik'); if(isNaN(a)) a=1; if(a<-2||a>10) return 'Aylık enflasyon tahmini −2 ile 10 arasında olmalı.';
-  var h=(1+Q3)*Math.pow(1+a/100,2)-1, z;
+  var h=H5*(1+a/100)-1, z;
   if(tur==='memur'){ var fark=Math.max(0,(1+h)/1.07-1); z=1.05*(1+fark)-1; } else { z=h; }
   var y=m*(1+z), rows=[['Temmuz–Aralık 2026 enflasyonu (tahmini)',pct(h*100)],['Ocak 2027 zam oranı (tahmini)',pct(z*100),'hl'],
     ['Zam yöntemi',tur==='memur'?'%5 toplu sözleşme + enflasyon farkı':'6 aylık TÜFE artışı kadar'],['Aylık artış',tl(y-m)],['Ocak–Haziran 2027 toplam ek gelir',tl((y-m)*6)],
     ['Bayram ikramiyesi (2026)','4.000 ₺ (her bayram)']];
-  var note='Temmuz–Ekim 2026 enflasyonu %8,29 olarak gerçekleşti; kalan aylar sizin tahmininizle hesaplandı. Kesin oran Aralık enflasyonunun açıklandığı Ocak 2027’nin ilk günlerinde belli olur.';
+  var note='Temmuz–Kasım 2026 enflasyonu %9,49 olarak gerçekleşti; Aralık sizin tahmininizle hesaplandı. Kesin oran Aralık enflasyonunun açıklanacağı 4 Ocak 2027’de belli olur.';
   if(tur!=='memur' && (taban || m<=EN_DUSUK)){
     note='En düşük aylık alanlarda zam, kanunla belirlenen tabana değil kök aylığa uygulanır. Ocak 2027’de taban için yeni bir yasal düzenleme yapılmazsa aylığınız 23.552 ₺ kalabilir; taban zam oranında artırılırsa '+tl(EN_DUSUK*(1+z))+' olur. '+note;
     rows=[rows[0],rows[1],['Taban sabit kalırsa',tl(EN_DUSUK)],['Taban zam oranında artırılırsa',tl(EN_DUSUK*(1+z))],rows[5]];
@@ -228,12 +233,12 @@ article=f'''<h2 id="2026-rakamlar">2026’da emekli maaşları: kesinleşen raka
 <p>En düşük emekli aylığı Temmuz 2026’da 7590 sayılı Kanun’la 20.000 ₺’den 23.552 ₺’ye yükseltildi. Kanun Temmuz ödemelerinden sonra yürürlüğe girdiği için aradaki <b>3.552 ₺ fark</b> en düşük aylık alan emeklilere sonradan, ayrı bir ödemeyle verildi. 65 yaş ve engelli aylıkları memur maaş katsayısına bağlı olduğundan memur zammıyla aynı dönemlerde artar.</p>
 
 <h2 id="ocak-2027">Ocak 2027 emekli zammı ne kadar olacak?</h2>
-<p>SSK (4A) ve Bağ-Kur (4B) emeklileri Ocak’ta, Temmuz–Aralık dönemindeki <b>altı aylık TÜFE artışı</b> kadar zam alır. Temmuz–Ekim 2026 enflasyonu %8,29 olarak gerçekleşti. Memur emeklileri (4C) ise 2027’nin ilk yarısı için toplu sözleşmedeki %5 zamla birlikte, altı aylık enflasyonun %7’yi aşan kısmı kadar enflasyon farkı alır.</p>
-<div class="formula">SSK / Bağ-Kur zammı = 1,0829 × (1 + Kasım) × (1 + Aralık) − 1</div>
-<p>Kasım–Aralık için farklı aylık enflasyon varsayımlarıyla SSK ve Bağ-Kur emeklilerinin Ocak 2027 tahmini aylıkları:</p>
+<p>SSK (4A) ve Bağ-Kur (4B) emeklileri Ocak’ta, Temmuz–Aralık dönemindeki <b>altı aylık TÜFE artışı</b> kadar zam alır. Temmuz–Kasım 2026 enflasyonu <b>%9,49</b> olarak gerçekleşti; geriye yalnızca 4 Ocak 2027’de açıklanacak Aralık enflasyonu kaldı. Memur emeklileri (4C) ise 2027’nin ilk yarısı için toplu sözleşmedeki %5 zamla birlikte, altı aylık enflasyonun %7’yi aşan kısmı kadar enflasyon farkı alır.</p>
+<div class="formula">SSK / Bağ-Kur zammı = 1,0949 × (1 + Aralık enflasyonu) − 1</div>
+<p>Merkez Bankası Aralık 2026 Piyasa Katılımcıları Anketi’nde Aralık ayı enflasyon beklentisi %0,79; bu beklenti gerçekleşirse zam %{tr(_alti(0.79))} olur. Farklı Aralık enflasyonu varsayımlarıyla SSK ve Bağ-Kur emeklilerinin Ocak 2027 tahmini aylıkları:</p>
 {EM_TABLO}
 <p style="font-size:.85rem;color:var(--muted)">23.552 ₺ satırı, kök aylığı tabana eşit olan emekliler içindir. Kök aylığı daha düşük olup taban tamamlamasıyla 23.552 ₺ alanlarda Ocak 2027 tutarı yasal düzenlemeye bağlıdır.</p>
-<p>Aynı senaryolarda memur emeklisi zammı sırasıyla yaklaşık %{tr(_memur(_alti(0.3)))}, %{tr(_memur(_alti(0.6)))} ve %{tr(_memur(_alti(1.0)))} olur. Memur ve memur emeklisi için ayrıntılı hesap: <a href="https://hesaplarsin.com/memur-emekli-zammi-hesaplama.html">memur ve emekli zammı hesaplama</a>.</p>
+<p>Aynı senaryolarda memur emeklisi zammı sırasıyla yaklaşık %{tr(_memur(_alti(0.5)))}, %{tr(_memur(_alti(0.79)))} ve %{tr(_memur(_alti(1.2)))} olur. Memur ve memur emeklisi için ayrıntılı hesap: <a href="https://hesaplarsin.com/memur-emekli-zammi-hesaplama.html">memur ve emekli zammı hesaplama</a>.</p>
 
 <h2 id="en-dusuk">En düşük emekli maaşı nasıl belirlenir?</h2>
 <p>En düşük emekli aylığı bir zam oranı değil, <b>kanunla belirlenen bir tabandır</b>. Kök aylığı bu tutarın altında kalan emeklilere aradaki fark Hazine tarafından tamamlanır. Bu nedenle Ocak zammı kök aylığa uygulanır; zamlı kök aylık hâlâ tabanın altında kalıyorsa emekli, yeni bir yasal düzenleme yapılana kadar taban tutarı almaya devam eder. Son yıllarda taban her zam döneminde ayrı bir kanunla yükseltildi.</p>
@@ -247,7 +252,7 @@ article=f'''<h2 id="2026-rakamlar">2026’da emekli maaşları: kesinleşen raka
 <p>Henüz emekli olmadıysanız ne zaman emekli olacağınızı <a href="https://hesaplarsin.com/emeklilik-yasi-hesaplama.html">emeklilik yaşı hesaplama</a> aracıyla bulabilirsiniz.</p>''',
 faq=[('En düşük emekli maaşı 2026’da ne kadar?', 'Temmuz 2026’dan itibaren en düşük emekli aylığı 23.552 ₺’dir. Ocak–Haziran 2026 döneminde 20.000 ₺ idi.'),
      ('2026 Temmuz emekli zammı yüzde kaç oldu?', 'SSK ve Bağ-Kur emeklileri Ocak–Haziran 2026 enflasyonu kadar %17,76, memur emeklileri %13,52 zam aldı. Ocak 2026’da SSK ve Bağ-Kur zammı %12,19 idi.'),
-     ('Ocak 2027 emekli zammı ne kadar olacak?', 'Temmuz–Ekim enflasyonu %8,29 gerçekleşti. Kasım–Aralık’ta aylık ortalama %0,6 enflasyonla SSK ve Bağ-Kur emeklilerinin zammı yaklaşık %' + tr(_alti(0.6)) + ' olur. Kesin oran Ocak 2027’nin ilk günlerinde belli olacak.'),
+     ('Ocak 2027 emekli zammı ne kadar olacak?', 'Temmuz–Kasım enflasyonu %9,49 gerçekleşti. Aralık’ta TCMB anketindeki %0,79 beklenti gerçekleşirse SSK ve Bağ-Kur emeklilerinin zammı %' + tr(_alti(0.79)) + ', memur emeklilerinin zammı %' + tr(_memur(_alti(0.79))) + ' olur. Kesin oran 4 Ocak 2027’de belli olacak.'),
      ('65 yaş aylığı ne kadar?', 'Temmuz 2026’dan itibaren 65 yaş (yaşlılık) aylığı 7.257 ₺’dir. Bu aylık memur maaş katsayısına bağlı olduğundan Ocak 2027’de memur zammı oranında artar.'),
      ('Emekli bayram ikramiyesi ne kadar?', '2026’da emeklilere Ramazan ve Kurban bayramlarında ayrı ayrı 4.000 ₺ bayram ikramiyesi ödendi.')],
 related=['memur-emekli-zammi-hesaplama', 'emeklilik-yasi-hesaplama', 'enflasyon-hesaplama', 'asgari-ucret-2027-hesaplama', 'maas-zam-hesaplama'],

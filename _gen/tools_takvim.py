@@ -36,7 +36,8 @@ def enf_etki(veri):
 
 
 # (tarih, grup, başlık, açıklama, link)
-SONUC = {'Ekim 2026': '<b>Açıklandı:</b> aylık %2,58, yıllık %29,77 · Kasım kira artış oranı %31,23 · yeniden değerleme oranı %27,83'}
+SONUC = {'Ekim 2026': '<b>Açıklandı:</b> aylık %2,58, yıllık %29,77 · Kasım kira artış oranı %31,23 · yeniden değerleme oranı %27,83',
+         'Kasım 2026': '<b>Açıklandı:</b> aylık %1,11, yıllık %30,08 · Aralık kira artış oranı %31,13 · Temmuz–Kasım enflasyonu %9,49'}
 EVENTS = [(t, 'enflasyon', f'{v} enflasyonu', SONUC.get(v) or f'TÜİK, saat 10:00 · Belirler: {enf_etki(v)}', '/kira-artis-hesaplama.html') for t, v in ENF]
 EVENTS += [
     ('2026-10-22', 'faiz', 'TCMB faiz kararı (PPK)', 'Politika faizi %37’den %36’ya indirildi (−100 baz puan)', '/mevduat-faizi-hesaplama.html'),
@@ -55,7 +56,9 @@ EVENTS += [
     ('2027-07-21', 'sinav', 'YKS 2027 sonuçları', 'ÖSYM 19–20 Haziran YKS sonuçlarını açıklar', '/ayt-net-hesaplama.html'),
     ('2027-09-12', 'sinav', 'KPSS 2027 (GY-GK)', 'ÖSYM KPSS A Grubu Genel Yetenek–Genel Kültür (sonuçlar 13 Ekim)', '/kpss-puan-hesaplama.html'),
     ('2026-11-12', 'faiz', 'TCMB Enflasyon Raporu', 'Merkez Bankası enflasyon tahminlerini günceller', '/enflasyon-hesaplama.html'),
-    ('2026-12-10', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı, saat 14:00', '/mevduat-faizi-hesaplama.html'),
+    ('2026-12-10', 'faiz', 'TCMB faiz kararı (PPK)', 'Politika faizi %36’da sabit tutuldu', '/mevduat-faizi-hesaplama.html'),
+    ('2026-12-09', 'maas', 'Asgari Ücret Tespit Komisyonu 1. toplantı', 'Komisyon ilk kez toplandı; TÜRK-İŞ katılmadı, rakam konuşulmadı', '/asgari-ucret-2027-hesaplama.html'),
+    ('2026-12-15', 'maas', 'Asgari Ücret Tespit Komisyonu 2. toplantı', 'Komisyonun ikinci toplantısı', '/asgari-ucret-2027-hesaplama.html'),
     ('2027-01-21', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı', '/mevduat-faizi-hesaplama.html'),
     ('2027-02-11', 'faiz', 'TCMB Enflasyon Raporu', 'Merkez Bankası enflasyon tahminlerini günceller', '/enflasyon-hesaplama.html'),
     ('2027-03-18', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı', '/mevduat-faizi-hesaplama.html'),
@@ -112,7 +115,7 @@ PPK_T = '<div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Toplantı</
     f'<tr><td>{tr(t)}</td><td>{b}</td></tr>' for t, g, b, a, l in EVENTS if g == 'faiz') + '</tbody></table></div>'
 VERGI_T = '<div class="table-wrap"><table><thead><tr><th>Son gün</th><th>Ödeme / beyan</th><th>Not</th></tr></thead><tbody>' + ''.join(
     _row(e) for e in EVENTS if e[1] == 'vergi') + '</tbody></table></div>'
-h_enf = ENF[0]
+h_enf = next(e for e in ENF if e[0] >= BUGUN.isoformat())
 
 TOOLS.append(dict(
 slug='ekonomi-takvimi', name='Ekonomi Takvimi 2026–2027', cat='finans', ico='📅',
@@ -147,10 +150,10 @@ article=f'''
 <p>Memur maaşları her ayın <b>15’inde peşin</b> ödenir. Ocak 2027 zammı Aralık enflasyonunun açıklanacağı 4 Ocak 2027’de kesinleşecek ve <b>15 Ocak 2027</b> maaşına yansıyacak. Temmuz zammı ise Haziran enflasyonuyla (5 Temmuz 2027) kesinleşir. Unvanlara göre maaşlar için <a href="/memur-maaslari.html">memur maaşları</a> sayfamıza bakın.</p>
 
 <h2 id="asgari">Asgari ücret ne zaman açıklanacak?</h2>
-<p>2027 asgari ücreti için Asgari Ücret Tespit Komisyonu’nun Aralık 2026’nın ilk haftalarında toplanması ve kararın <b>Aralık sonunda</b> açıklanması bekleniyor. Yeni asgari ücret <b>1 Ocak 2027</b>’de yürürlüğe girecek. Tahminler için <a href="/blog/asgari-ucret-2027.html">Asgari Ücret 2027</a> yazımıza bakın.</p>
+<p>2027 asgari ücreti için Asgari Ücret Tespit Komisyonu ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ bu toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026</b>’da. Kararın <b>Aralık sonuna kadar</b> açıklanması, yeni asgari ücretin <b>1 Ocak 2027</b>’de yürürlüğe girmesi bekleniyor. 2026 asgari ücreti geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Tahminler için <a href="/blog/asgari-ucret-2027.html">Asgari Ücret 2027</a> yazımıza bakın.</p>
 
 <h2 id="faiz">Faiz kararı ne zaman? TCMB PPK toplantıları</h2>
-<p>Merkez Bankası Para Politikası Kurulu (PPK) faiz kararlarını toplantı günü saat 14:00’te açıklar. Faiz kararları mevduat ve kredi faizlerini doğrudan etkiler. <strong>Son karar (22 Ekim 2026):</strong> politika faizi %37’den %36’ya indirildi; gecelik borç verme faizi %39, gecelik borçlanma faizi %34,5 oldu.</p>
+<p>Merkez Bankası Para Politikası Kurulu (PPK) faiz kararlarını toplantı günü saat 14:00’te açıklar. Faiz kararları mevduat ve kredi faizlerini doğrudan etkiler. <strong>Son karar (10 Aralık 2026):</strong> politika faizi <b>%36</b>’da sabit tutuldu. Bir önceki toplantıda (22 Ekim 2026) faiz %37’den %36’ya indirilmiş, gecelik borç verme faizi %39, gecelik borçlanma faizi %34,5 olmuştu. Sıradaki karar 21 Ocak 2027’de.</p>
 {PPK_T}
 <p>Mevduat getirinizi <a href="/mevduat-faizi-hesaplama.html">mevduat faizi hesaplama</a>, kredi taksitlerinizi <a href="/kredi-hesaplama.html">kredi hesaplama</a> aracıyla görebilirsiniz.</p>
 
@@ -166,11 +169,11 @@ article=f'''
 <p>Ramazan Bayramı <b>9–11 Mart 2027</b> (arife 8 Mart yarım gün), Kurban Bayramı <b>16–19 Mayıs 2027</b> (arife 15 Mayıs yarım gün). Tüm tatiller, köprü günleri ve kaç gün izinle kaç gün tatil yapılacağı için <a href="/resmi-tatiller-2027.html">2027 resmi tatiller ve köprü günleri</a> sayfasına, iki tarih arasındaki iş günü sayısı için <a href="/is-gunu-hesaplama.html">iş günü hesaplama</a> aracını kullanabilirsiniz.</p>
 ''',
 faq=[
-('Kasım 2026 enflasyonu ne zaman açıklanacak?', 'Kasım 2026 enflasyonu 3 Aralık 2026 Perşembe günü saat 10:00’da TÜİK tarafından açıklanacak. Ekim 2026 enflasyonu 3 Kasım’da açıklandı: aylık %2,58, yıllık %29,77.'),
+('Aralık 2026 enflasyonu ne zaman açıklanacak?', 'Aralık 2026 enflasyonu 4 Ocak 2027 Pazartesi günü saat 10:00’da TÜİK tarafından açıklanacak. Kasım 2026 enflasyonu 3 Aralık’ta açıklandı: aylık %1,11, yıllık %30,08; Aralık kira artış oranı %31,13.'),
 ('Memur ve emekli zammı ne zaman belli olacak?', 'Ocak 2027 zammını belirleyen Aralık 2026 enflasyonu 4 Ocak 2027 Pazartesi günü açıklanacak; zam oranları aynı gün kesinleşir.'),
 ('SSK emekli maaşı ayın kaçında yatar?', 'SSK emeklilerinin aylıkları her ayın 17’si ile 26’sı arasında, tahsis numarasının son hanesine göre ödenir. Son hanesi 9 olanlar 17’sinde, 0 olanlar 26’sında alır.'),
 ('Bağ-Kur emekli maaşı ayın kaçında yatar?', 'Bağ-Kur emeklilerinin aylıkları her ayın 25’i ile 28’i arasında ödenir: son hanesi 5, 7, 9 olanlar 25’inde; 1, 3 olanlar 26’sında; 4, 6, 8 olanlar 27’sinde; 0, 2 olanlar 28’inde.'),
-('Merkez Bankası faiz kararı ne zaman?', 'Sıradaki PPK toplantısı 10 Aralık 2026’dadır. 2027’nin ilk toplantısı 21 Ocak 2027’de yapılacak.'),
+('Merkez Bankası faiz kararı ne zaman?', 'TCMB 10 Aralık 2026’daki toplantıda politika faizini %36’da sabit tuttu. Sıradaki PPK toplantısı 21 Ocak 2027’de yapılacak.'),
 ('MTV ne zaman ödenir?', 'MTV Ocak ve Temmuz aylarında iki taksitte ödenir. 2027’de 1. taksit için son gün 1 Şubat 2027, 2. taksit için 2 Ağustos 2027’dir (31 Ocak ve 31 Temmuz hafta sonuna denk geliyor).'),
 ],
 related=['kira-artis-hesaplama', 'memur-emekli-zammi-hesaplama', 'enflasyon-hesaplama', 'memur-maaslari', 'asgari-ucret-hesaplama'],
