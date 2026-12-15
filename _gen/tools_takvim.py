@@ -58,7 +58,7 @@ EVENTS += [
     ('2026-11-12', 'faiz', 'TCMB Enflasyon Raporu', 'Merkez Bankası enflasyon tahminlerini günceller', '/enflasyon-hesaplama.html'),
     ('2026-12-10', 'faiz', 'TCMB faiz kararı (PPK)', 'Politika faizi %36’da sabit tutuldu', '/mevduat-faizi-hesaplama.html'),
     ('2026-12-09', 'maas', 'Asgari Ücret Tespit Komisyonu 1. toplantı', 'Komisyon ilk kez toplandı; TÜRK-İŞ katılmadı, rakam konuşulmadı', '/asgari-ucret-2027-hesaplama.html'),
-    ('2026-12-15', 'maas', 'Asgari Ücret Tespit Komisyonu 2. toplantı', 'Komisyonun ikinci toplantısı', '/asgari-ucret-2027-hesaplama.html'),
+    ('2026-12-15', 'maas', 'Asgari Ücret Tespit Komisyonu 2. toplantı', 'Ekonomik raporlar görüşüldü; TÜRK-İŞ yine katılmadı, rakam açıklanmadı', '/asgari-ucret-2027-hesaplama.html'),
     ('2027-01-21', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı', '/mevduat-faizi-hesaplama.html'),
     ('2027-02-11', 'faiz', 'TCMB Enflasyon Raporu', 'Merkez Bankası enflasyon tahminlerini günceller', '/enflasyon-hesaplama.html'),
     ('2027-03-18', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı', '/mevduat-faizi-hesaplama.html'),
@@ -150,7 +150,7 @@ article=f'''
 <p>Memur maaşları her ayın <b>15’inde peşin</b> ödenir. Ocak 2027 zammı Aralık enflasyonunun açıklanacağı 4 Ocak 2027’de kesinleşecek ve <b>15 Ocak 2027</b> maaşına yansıyacak. Temmuz zammı ise Haziran enflasyonuyla (5 Temmuz 2027) kesinleşir. Unvanlara göre maaşlar için <a href="/memur-maaslari.html">memur maaşları</a> sayfamıza bakın.</p>
 
 <h2 id="asgari">Asgari ücret ne zaman açıklanacak?</h2>
-<p>2027 asgari ücreti için Asgari Ücret Tespit Komisyonu ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ bu toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026</b>’da. Kararın <b>Aralık sonuna kadar</b> açıklanması, yeni asgari ücretin <b>1 Ocak 2027</b>’de yürürlüğe girmesi bekleniyor. 2026 asgari ücreti geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Tahminler için <a href="/blog/asgari-ucret-2027.html">Asgari Ücret 2027</a> yazımıza bakın.</p>
+<p>2027 asgari ücreti için Asgari Ücret Tespit Komisyonu ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ bu toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026</b>’da yapıldı; TÜRK-İŞ yine katılmadı ve rakam açıklanmadı. Üçüncü toplantının tarihi henüz duyurulmadı. Kararın <b>Aralık sonuna kadar</b> açıklanması, yeni asgari ücretin <b>1 Ocak 2027</b>’de yürürlüğe girmesi bekleniyor. 2026 asgari ücreti geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Tahminler için <a href="/blog/asgari-ucret-2027.html">Asgari Ücret 2027</a> yazımıza bakın.</p>
 
 <h2 id="faiz">Faiz kararı ne zaman? TCMB PPK toplantıları</h2>
 <p>Merkez Bankası Para Politikası Kurulu (PPK) faiz kararlarını toplantı günü saat 14:00’te açıklar. Faiz kararları mevduat ve kredi faizlerini doğrudan etkiler. <strong>Son karar (10 Aralık 2026):</strong> politika faizi <b>%36</b>’da sabit tutuldu. Bir önceki toplantıda (22 Ekim 2026) faiz %37’den %36’ya indirilmiş, gecelik borç verme faizi %39, gecelik borçlanma faizi %34,5 olmuştu. Sıradaki karar 21 Ocak 2027’de.</p>

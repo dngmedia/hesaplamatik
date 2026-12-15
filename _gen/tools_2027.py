@@ -1,6 +1,6 @@
 """2027 sezon araçları. Asgari ücret açıklandığında: RESMI_BRUT doldurulur, başlık/açıklama 'belli oldu' olarak güncellenir.
 Kaynak oranlar blog/asgari-ucret-2027.html ile aynıdır (TÜİK, OVP, TCMB Piyasa Katılımcıları Anketi, Aralık 2026).
-Süreç (13.12.2026): komisyon 1. toplantı 9 Aralık (TÜRK-İŞ katılmadı), 2. toplantı 15 Aralık; TÜRK-İŞ talebi net 46.000 TL (resmî değil).
+Süreç (15.12.2026): komisyon 1. toplantı 9 Aralık, 2. toplantı 15 Aralık (TÜRK-İŞ ikisine de katılmadı), 3. toplantı tarihi duyurulmadı; TÜRK-İŞ talebi net 46.000 TL (resmî değil).
 """
 TOOLS = []
 
@@ -54,7 +54,7 @@ slug='asgari-ucret-2027-hesaplama', name='Asgari Ücret 2027 Hesaplama', cat='ma
 title='Asgari Ücret 2027 Hesaplama – Zamlı Net Maaş Ne Olur? | Hesaplarsın',
 desc='Asgari ücret 2027’de %27, %28,4 veya %30 zamla ne kadar olur? Zam oranını seçin; brüt, net, işveren maliyeti ve saatlik ücreti anında görün.',
 h1='📈 Asgari Ücret 2027 Zam Hesaplama',
-lead='2027 asgari ücreti henüz açıklanmadı: Asgari Ücret Tespit Komisyonu 9 Aralık’ta ilk kez toplandı, ikinci toplantı 15 Aralık’ta. Karar Aralık sonuna kadar bekleniyor. Beklenen zam oranlarından birini seçin ya da kendi tahmininizi girin; yeni brüt ve net asgari ücreti, işverene maliyeti, saatlik ve fazla mesai ücretini hemen görün.',
+lead='2027 asgari ücreti henüz açıklanmadı: Asgari Ücret Tespit Komisyonu 9 ve 15 Aralık’ta toplandı; rakam henüz açıklanmadı, üçüncü toplantının tarihi duyurulmadı. Karar Aralık sonuna kadar bekleniyor. Beklenen zam oranlarından birini seçin ya da kendi tahmininizi girin; yeni brüt ve net asgari ücreti, işverene maliyeti, saatlik ve fazla mesai ücretini hemen görün.',
 card_title='2027 Asgari Ücret Senaryo Hesaplayıcı', button='Hesapla',
 form=FORM, js=JS,
 article=f'''<h2 id="senaryolar">2027 asgari ücret senaryoları</h2>
@@ -64,7 +64,7 @@ article=f'''<h2 id="senaryolar">2027 asgari ücret senaryoları</h2>
 <h2 id="nasil">Net asgari ücret nasıl hesaplanır?</h2>
 <p>Brüt asgari ücretten %14 SGK işçi payı ve %1 işsizlik sigortası primi kesilir. Asgari ücrete isabet eden gelir vergisi ve damga vergisi 2022’den beri istisna olduğundan başka kesinti yapılmaz. Bu yüzden net asgari ücret, brütün tam %85’idir: 2026’da 33.030 ₺ brüt → 28.075,50 ₺ net.</p>
 <h2 id="ne-zaman">2027 asgari ücreti ne zaman açıklanacak?</h2>
-<p>Asgari Ücret Tespit Komisyonu 2027 için ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026 Salı</b> günü Çalışma ve Sosyal Güvenlik Bakanlığı’nda yapılacak. Kararın Aralık sonuna kadar açıklanması bekleniyor; 2026 asgari ücreti de geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Komisyon oy çokluğuyla karar aldığı için TÜRK-İŞ’in katılmaması kararı engellemez. Yeni tutar 1 Ocak 2027’den itibaren geçerli olur. Açıklandığı gün bu sayfadaki hesaplayıcı resmî rakamla güncellenecek. Beklentilerin ayrıntısı için <a href="https://hesaplarsin.com/blog/asgari-ucret-2027.html">Asgari Ücret 2027 Ne Kadar Olacak?</a> yazımıza bakabilirsiniz.</p>
+<p>Asgari Ücret Tespit Komisyonu 2027 için ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026 Salı</b> günü Çalışma ve Sosyal Güvenlik Bakanlığı’nda yapıldı: Hazine ve Maliye Bakanlığı, Ticaret Bakanlığı ve TÜİK’in ekonomik raporları görüşüldü, TÜRK-İŞ yine katılmadı ve rakam açıklanmadı. Üçüncü toplantının tarihi henüz duyurulmadı. Kararın Aralık sonuna kadar açıklanması bekleniyor; 2026 asgari ücreti de geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Komisyon oy çokluğuyla karar aldığı için TÜRK-İŞ’in katılmaması kararı engellemez. Yeni tutar 1 Ocak 2027’den itibaren geçerli olur. Açıklandığı gün bu sayfadaki hesaplayıcı resmî rakamla güncellenecek. Beklentilerin ayrıntısı için <a href="https://hesaplarsin.com/blog/asgari-ucret-2027.html">Asgari Ücret 2027 Ne Kadar Olacak?</a> yazımıza bakabilirsiniz.</p>
 <h2 id="etki">Asgari ücretteki artış başka neleri değiştirir?</h2>
 <ul><li><strong>İşsizlik maaşı tavanı:</strong> Brüt asgari ücretin %80’i olduğu için asgari ücretle birlikte artar.</li>
 <li><strong>Fazla mesai ve saatlik ücret:</strong> Brüt ücretin 225’e bölünmesiyle bulunur; asgari ücretli çalışanın mesai ücreti doğrudan yükselir.</li>
@@ -72,7 +72,7 @@ article=f'''<h2 id="senaryolar">2027 asgari ücret senaryoları</h2>
 <li><strong>SGK prim tabanı ve tavanı:</strong> Prim tabanı brüt asgari ücrete eşittir, tavan da ona bağlı olarak belirlenir; Bağ-Kur ve isteğe bağlı sigorta primleri de buna göre artar.</li></ul>
 <p>Mevcut 2026 rakamlarıyla hesap için <a href="https://hesaplarsin.com/asgari-ucret-hesaplama.html">Asgari Ücret 2026 hesaplama</a>, kendi maaşınızın net karşılığı için <a href="https://hesaplarsin.com/net-maas-hesaplama.html">net maaş hesaplama</a> aracını kullanabilirsiniz.</p>''',
 faq=[('2027 asgari ücret ne kadar olacak?', 'Henüz açıklanmadı. Kurumların enflasyon tahminlerine göre zam %28–30,4 aralığında olursa net asgari ücret yaklaşık 36.000–36.600 ₺ olur. TÜRK-İŞ net 46.000 ₺ talep etti; bu bir taleptir. Kesin rakam Aralık 2026 sonuna kadar açıklanacak.'),
-     ('Asgari ücret toplantısı ne zaman?', 'Asgari Ücret Tespit Komisyonu ilk toplantısını 9 Aralık 2026’da yaptı, ikinci toplantı 15 Aralık 2026 Salı günü. TÜRK-İŞ ilk toplantıya katılmadı. Kararın Aralık sonuna kadar açıklanması bekleniyor.'),
+     ('Asgari ücret toplantısı ne zaman?', 'Asgari Ücret Tespit Komisyonu 9 Aralık ve 15 Aralık 2026’da toplandı; TÜRK-İŞ iki toplantıya da katılmadı. Üçüncü toplantının tarihi henüz açıklanmadı. Kararın Aralık sonuna kadar açıklanması bekleniyor.'),
      ('Asgari ücret %30 zam alırsa net ne olur?', 'Brüt asgari ücret 33.030 ₺ × 1,30 = 42.939 ₺ olur; %15 işçi kesintisi sonrası net 36.498,15 ₺ eder.'),
      ('2027’de asgari ücrete ara zam yapılacak mı?', 'Son yıllarda ara zam yapılmadı; 2024, 2025 ve 2026’da asgari ücret yılda bir kez belirlendi. Hükümetin enflasyonla mücadele programı nedeniyle 2027’de de yalnızca Ocak zammı yapılması bekleniyor.'),
      ('Asgari ücretin işverene maliyeti ne kadar?', 'İşveren brüt ücretin üzerine %21,75 SGK payı (prim teşvikiyle %19,75) ve %2 işsizlik sigortası payı öder. 2026’da teşvikli maliyet yaklaşık 40.214 ₺’dir.')],

@@ -19,7 +19,7 @@ Bir rakam değiştiğinde yapılacak:
 FACTS = {
     'asgari_brut_2026':   ('33.030,00 TL', 'ÇSGB / Resmî Gazete 24.12.2025', '2026-10-30', '2027-01-05'),
     'asgari_net_2026':    ('28.075,50 TL', 'ÇSGB', '2026-10-30', '2027-01-05'),
-    'asgari_2027_surec':  ('Komisyon 1. toplantı 9.12.2026 (TÜRK-İŞ katılmadı), 2. toplantı 15.12.2026; karar Aralık sonu bekleniyor; TÜRK-İŞ talebi 46.000 TL (resmî değil)', 'basın 9–12.12.2026', '2026-12-13', '2026-12-16'),
+    'asgari_2027_surec':  ('Komisyon 1. toplantı 9.12.2026, 2. toplantı 15.12.2026 (TÜRK-İŞ ikisine de katılmadı, rakam yok); 3. toplantı tarihi duyurulmadı; karar Aralık sonu bekleniyor; TÜRK-İŞ talebi 46.000 TL (resmî değil)', 'basın 15.12.2026', '2026-12-15', '2026-12-22'),
     'sgk_tavan_2026':     ('297.270 TL (asgari ücret × 9)', '5510 m.82, 7555 s.K.', '2026-10-30', '2027-01-05'),
     'isveren_sgk_2026':   ('%21,75 (MYÖ %12 + GSS %7,5 + KVSK %2,25); teşvikle %19,75, imalatta %16,75', 'SGK 2026 prim oranları', '2026-10-30', '2027-01-05'),
     'bagkur_4b_2026':     ('%35,75; 5 puan indirimle %30,75', 'Alomaliye 18.08.2026 / SGK', '2026-10-30', '2027-01-05'),
