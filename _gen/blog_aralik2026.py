@@ -36,7 +36,7 @@ body = f'''
   <p>Kendi kiranızı hesaplamak için <a href="{B}/kira-artis-hesaplama.html">kira artış hesaplama</a> aracını kullanabilirsiniz; araç Aralık oranıyla güncellendi.</p>
 
   <h2>2026 Kira Artış Oranları (Ay Ay)</h2>
-''' + table(['Sözleşme yenileme ayı', 'Yasal azami artış'], [[f'{a} 2026', ('<strong>' + p(o) + '</strong>' if a == 'Aralık' else p(o))] for a, o in ORAN26] + [['Ocak 2027', '4 Ocak 2027’de açıklanacak']], '2026 kira artış oranları') + f'''
+''' + table(['Sözleşme yenileme ayı', 'Yasal azami artış'], [[f'{a} 2026', ('<strong>' + p(o) + '</strong>' if a == 'Aralık' else p(o))] for a, o in ORAN26] + [['Ocak 2027', '<a href="' + B + '/blog/ocak-2027-kira-artis-orani.html">≈ %31,05 tahmin · 4 Ocak 2027’de açıklanacak</a>']], '2026 kira artış oranları') + f'''
   <p>Oran Ocak’tan bu yana her ay düşüyor; çünkü yüksek enflasyonlu 2025 ayları 12 aylık ortalamadan çıkıyor. 2027’de kiraların nasıl seyredeceği için <a href="{B}/blog/kira-artisi-2027.html">2027 kira artışı tahmini</a> yazımıza bakabilirsiniz.</p>
 
   <h2>Kiracı ve Ev Sahibi Nelere Dikkat Etmeli?</h2>

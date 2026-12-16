@@ -31,6 +31,7 @@ FACTS = {
     'gv_dilim_2026':      ('190.000 / 400.000 / 1.500.000 (ücret) / 5.300.000', 'GİB 2026 tarifesi', '2026-10-30', '2027-01-05'),
     'konut_kira_istisna': ('58.000 TL (2026 gelirleri)', 'GVK m.21', '2026-10-30', '2027-01-05'),
     'tufe_yillik':        ('Kasım 2026 %30,08 (aylık %1,11; Ocak–Kasım %28,94; Temmuz–Kasım birikim %9,49)', 'TÜİK 3.12.2026', '2026-12-13', '2027-01-04'),
+    'ocak27_kira_tahmin': ('blog/ocak-2027-kira-artis-orani: Ocak 2027 kira oranı tahmini ≈%31,05 (Aralık %0,79 ile); 4 Ocak 2027’de _gen/blog_ocak2027.py KESIN doldurulacak', 'TÜİK Aralık 2025 aylık %0,89/yıllık %30,89; Kasım 2026 yıllık %30,08', '2026-12-16', '2027-01-04'),
     'aralik_beklenti':    ('Aralık 2026 aylık TÜFE beklentisi %0,79, 2026 sonu %29,93, 2027 sonu %24,11', 'TCMB Piyasa Katılımcıları Anketi Aralık 2026', '2026-12-13', '2027-01-04'),
     'kira_artis':         ('Aralık 2026 %31,13 (Kasım %31,23)', 'TÜİK 12 aylık ortalama, 3.12.2026', '2026-12-13', '2027-01-04'),
     'yeniden_degerleme':  ('2026 oranı %27,83 (Ekim Yİ-ÜFE on iki aylık ortalamalara göre değişim; yıllık %27,41 DEĞİL; 2027 maktu tutarlarına uygulanır)', 'TÜİK 3.11.2026, VUK mük. 298', '2026-11-12', '2026-12-31'),

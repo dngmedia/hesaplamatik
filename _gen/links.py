@@ -249,6 +249,12 @@ M['blog/aralik-2026-kira-artis-orani'] = ['kira-artis-hesaplama', 'blog/kira-art
 for _k in ['kira-artis-hesaplama', 'blog/kira-artisi-2027', 'blog/kasim-2026-kira-artis-orani', 'kira-getirisi-hesaplama', 'ekonomi-takvimi', 'kira-stopaji-hesaplama']:
     M.setdefault(_k, []); M[_k] = ['blog/aralik-2026-kira-artis-orani'] + [x for x in M[_k] if x != 'blog/aralik-2026-kira-artis-orani']
 
+# Ocak 2027 kira artış oranı (16 Ara 2026)
+N['blog/ocak-2027-kira-artis-orani'] = 'Ocak 2027 kira artış oranı'
+M['blog/ocak-2027-kira-artis-orani'] = ['kira-artis-hesaplama', 'blog/kira-artisi-2027', 'blog/aralik-2026-kira-artis-orani']
+for _k in ['kira-artis-hesaplama', 'blog/kira-artisi-2027', 'blog/aralik-2026-kira-artis-orani', 'ekonomi-takvimi']:
+    M.setdefault(_k, []); M[_k] = ['blog/ocak-2027-kira-artis-orani'] + [x for x in M[_k] if x != 'blog/ocak-2027-kira-artis-orani']
+
 N.setdefault('yillik-izin-hesaplama', 'Yıllık izin ve izin ücreti hesaplama'); N.setdefault('tapu-harci-hesaplama', 'Tapu harcı hesaplama'); N.setdefault('kira-artis-hesaplama', 'Kira artış hesaplama')
 N['sitene-hesaplayici-ekle'] = 'Sitenize ücretsiz hesaplayıcı ekleyin'
 M['sitene-hesaplayici-ekle'] = ['kira-artis-hesaplama', 'tapu-harci-hesaplama', 'yillik-izin-hesaplama']

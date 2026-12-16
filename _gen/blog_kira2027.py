@@ -58,8 +58,8 @@ body = f'''
   <p>Oranlar yıl boyunca yavaş yavaş düştü; çünkü 12 aylık ortalamaya giren yeni aylardaki yıllık enflasyon, çıkan aylardakinden düşük. Kendi kiranızı hesaplamak için <a href="{B}/kira-artis-hesaplama.html">kira artış hesaplama</a> aracını kullanabilirsiniz.</p>
 
   <h2>2027 TÜFE (TEFE-TÜFE) Tahmini</h2>
-  <p>Hükümetin 7 Eylül 2026’da açıkladığı Orta Vadeli Program’a (2027–2029) göre yıl sonu enflasyon beklentileri:</p>
-''' + table(['Yıl', 'Yıl sonu TÜFE (OVP)'], [['2026', '%28,4 (beklenti)'], ['2027', '%21 (hedef)'], ['2028', '%13,5 (hedef)'], ['2029', '%9 (hedef)']], 'OVP enflasyon hedefleri') + f'''
+  <p><strong>Kısa cevap:</strong> 2027 yıl sonu TÜFE oranı tahmini TCMB Piyasa Katılımcıları Anketi’nde (Aralık 2026) <strong>%24,11</strong>, Orta Vadeli Program’da <strong>%21</strong>. 2027’de kira artışında kullanılacak 12 aylık TÜFE ortalaması ise Ocak 2027’de yaklaşık <strong>{p(O_OCAK27)}</strong> (<a href="{B}/blog/ocak-2027-kira-artis-orani.html">Ocak 2027 kira artış oranı</a>) olacak ve yıl boyunca düşecek.</p>
+''' + table(['Yıl', 'Yıl sonu TÜFE (OVP, Eylül 2026)', 'Yıl sonu TÜFE (TCMB anketi, Aralık 2026)'], [['2026', '%28,4 (beklenti)', '%29,93'], ['2027', '%21 (hedef)', '%24,11'], ['2028', '%13,5 (hedef)', '–'], ['2029', '%9 (hedef)', '–']], '2027 TÜFE tahminleri') + f'''
   <p>Kira artışında “TEFE” artık kullanılmıyor; yalnızca TÜFE’nin 12 aylık ortalaması esas alınıyor. Kasım 2026’da yıllık TÜFE %30,08 oldu (aylık %1,11). TCMB’nin Aralık 2026 Piyasa Katılımcıları Anketi’nde 2027 sonu beklentisi %24,11; yani piyasa, enflasyonun OVP hedefinin üzerinde kalmasını bekliyor.</p>
 
   <h2>Aralık 2026 Kira Artış Oranı Belli Oldu: %31,13</h2>
@@ -87,7 +87,7 @@ body = f'''
 faq = [
     ('Aralık 2026 kira artış oranı ne kadar?', 'TÜİK’in 3 Aralık 2026’da açıkladığı Kasım verisine göre Aralık 2026 kira artış oranı %31,13’tür. 20.000 TL kira en fazla 26.226 TL olur.'),
     ('2027 TÜFE oranı tahmini ne kadar?', 'Orta Vadeli Program’a göre 2027 yıl sonu enflasyon hedefi %21’dir. TCMB’nin Aralık 2026 Piyasa Katılımcıları Anketi’nde ise 2026 sonu beklentisi %29,93, 2027 sonu beklentisi %24,11’dir. Kasım 2026’da yıllık TÜFE %30,08 oldu.'),
-    ('Ocak 2027 kira artış oranı ne kadar olacak?', f'Aralık 2026 verisiyle 4 Ocak 2027’de belli olacak. Enflasyonun OVP beklentisine yakın seyretmesi halinde oranın yaklaşık {p(O_OCAK27)} olacağını tahmin ediyoruz.'),
+    ('Ocak 2027 kira artış oranı ne kadar olacak?', f'Aralık 2026 verisiyle 4 Ocak 2027’de belli olacak. Aralık’ta TCMB anketindeki %0,79 aylık enflasyon gerçekleşirse oran yaklaşık {p(O_OCAK27)} olur.'),
     ('2027 kira zam oranı tahmini nedir?', f'Tahminimize göre yasal azami artış Ocak 2027’de yaklaşık {p(O_OCAK27)}, Temmuz 2027’de OVP senaryosunda yaklaşık {p(O_TEM27)}, piyasa beklentisiyle yaklaşık {p(O_TEM27b)} olur. Oranlar enflasyon düştükçe yıl içinde azalır.'),
     ('İşyeri kiralarında artış sınırı var mı?', 'Evet. TBK 344. maddedeki 12 aylık TÜFE ortalaması sınırı hem konut hem çatılı işyeri kiraları için geçerlidir.'),
     ('Kira artışında TEFE kullanılıyor mu?', 'Hayır. TEFE yerine Yİ-ÜFE kullanılmaya başlandı ve kira artışında yalnızca TÜFE’nin 12 aylık ortalaması esas alınır.'),
@@ -100,8 +100,8 @@ if __name__ == '__main__':
     print(O_OCAK27, O_TEM27, O_OCAK28)
     print(make('kira-artisi-2027',
          '2027 TÜFE Oranı ve Kira Artışı Tahmini: Ocak 2027 Kira Zammı | Hesaplarsın',
-         f'2027 TÜFE (enflasyon) tahmini ve kira zam oranı: Ocak 2027 ≈ {p(O_OCAK27)}, Temmuz 2027 ≈ {p(O_TEM27)}. OVP’ye göre 2027 sonu TÜFE hedefi %21. Ay ay oranlar ve hesaplama.',
+         f'2027 TÜFE oranı tahmini: TCMB anketi %24,11, OVP hedefi %21. Ocak 2027 kira artışı ≈ {p(O_OCAK27)}, Temmuz 2027 ≈ {p(O_TEM27b)}. Ay ay TEFE-TÜFE oranları (Aralık 2026 güncel).',
          'kira artış oranı 2027, 2027 kira zam oranı tahmini, 2027 tüfe tahmini, 2027 tefe tüfe oranı, ocak 2027 kira artışı',
          'Kira Artış Oranı 2027', 'Kira Artış Oranı 2027: TÜFE Beklentisi ve Kira Zammı Tahmini',
          hero('🏠', 'Ocak 2027 tahmini', 'ARALIK 2026 KİRA ORANI', '%31,13', 'OCAK 2027 TAHMİNİ', '≈ ' + p(O_OCAK27), '#065f46', '#10b981'),
-         ['Kira', 'Gündem'], body, faq, rel, date='2026-10-24', date_tr='13 Aralık 2026', modified='2026-12-13'))
+         ['Kira', 'Gündem'], body, faq, rel, date='2026-10-24', date_tr='16 Aralık 2026', modified='2026-12-16'))

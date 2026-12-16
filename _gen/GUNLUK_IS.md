@@ -41,3 +41,9 @@ Hatırlatmalar (send_later): 23 Eki 08:00Z, 2 Kas 08:00Z, 3 Kas 07:15Z, 31 Ara 0
   4. TARİH: `kontrol` tarihi geçen veri hata verir → resmî kaynaktan yeniden doğrula, tarihi ileri al.
 - **Yeni içerik yazarken:** örnek tablo/hesap elle yazılmaz, Python ile hesaplanıp sayfaya basılır. Örnek hesabı mümkünse "A × B = C" biçiminde de yaz ki denetim yakalayabilsin. Kaynaksız oran (sektör ortalaması, "yaygın oran") yazılmaz; yazılırsa "resmî değildir" notu düşülür.
 - **"Bu ay" bilgisi** (faiz, kur, tarife) her zaman tarihle yazılır ve `veri.py`'de kontrol tarihi olur.
+
+
+## 4 Ocak 2027 (Aralık TÜFE)
+- `_gen/blog_ocak2027.py` içinde `KESIN = (oran, aylık, yıllık)` doldur, çalıştır; blog.html Ocak kartında "≈ %31,05" ve "Tahmin · 4 Ocak’ta açıklanır" metnini kesin oranla değiştir; build.py ONE_CIKAN metnini güncelle.
+- blog_kira2027 ORAN26'ya ('Ocak' 2027) ekle — ORAN26 2026 listesi; Ocak 2027 için ayrı liste aç, assert'leri güncelle.
+- kira-artis-hesaplama başlığı/option: Ocak 2027.

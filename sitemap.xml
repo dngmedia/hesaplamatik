@@ -98,13 +98,13 @@
   </url>
   <url>
     <loc>https://hesaplarsin.com/blog.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hesaplarsin.com/blog/aralik-2026-kira-artis-orani.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://hesaplarsin.com/blog/kira-artisi-2027.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -219,6 +219,12 @@
   <url>
     <loc>https://hesaplarsin.com/blog/net-maas-nasil-hesaplanir.html</loc>
     <lastmod>2026-10-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hesaplarsin.com/blog/ocak-2027-kira-artis-orani.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -338,7 +344,7 @@
   </url>
   <url>
     <loc>https://hesaplarsin.com/ekonomi-takvimi.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -368,7 +374,7 @@
   </url>
   <url>
     <loc>https://hesaplarsin.com/emlak-hesaplamalari.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -464,7 +470,7 @@
   </url>
   <url>
     <loc>https://hesaplarsin.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
