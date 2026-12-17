@@ -75,7 +75,7 @@ FOOTER = (f'<!--HZ-FOOT--><footer class="hz-foot"><div class="hz-fin"><div class
           f'<a href="{B}/turkiye-maaslari-2026.html">Türkiye’de Maaşlar 2026</a><a href="{B}/ekonomi-takvimi.html">Ekonomi Takvimi</a><a href="{B}/blog.html">Blog</a>'
           f'<a href="{B}/iletisim.html">İletişim</a><a href="{B}/gizlilik-politikasi.html">Gizlilik Politikası</a><a href="{B}/kullanim-sartlari.html">Kullanım Şartları</a></div>'
           f'</div><div class="hz-fbot"><span>© 2026 Hesaplarsın · Sonuçlar bilgilendirme amaçlıdır; resmî işlemler için yetkili kurumlara danışın.</span>'
-          f'<span><a href="mailto:info@hesaplarsin.com">info@hesaplarsin.com</a></span></div></div></footer><!--/HZ-FOOT-->')
+          f'<span><a href="mailto:info@hesaplarsin.com">info@hesaplarsin.com</a> · Site: <a href="https://dijitalduran.com" target="_blank" rel="noopener">dijitalduran.com</a></span></div></div></footer><!--/HZ-FOOT-->')
 
 # Başlık alanı (hero) farklı tasarlanmış eski sayfalar: site geneliyle aynı mavi başlık
 HERO_FIX = {'kdv-hesaplama', 'net-maas-hesaplama', 'kredi-hesaplama', 'amortisman-hesaplama', 'komisyon-hesaplama'}
