@@ -865,17 +865,15 @@ _adet = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 115, 120, 
 _yarim = len(_adet) // 2
 _s = lambda n: [f'{n} tane', f(n * 200) + ' ₺', f(n * 100) + ' ₺', f(n * 50) + ' ₺']
 EK['para-sayma-hesaplama'] = dict(article='''
-<h2 id="buyuk-tablo">Kaç tane 200 TL ne kadar eder? Büyük tablo</h2>
-<p>En çok aranan adetlerin 200 ₺, 100 ₺ ve 50 ₺’lik banknotlardaki karşılığı. Aradığınız adet yoksa yukarıdaki hesaplayıcıya girin.</p>
-''' + tablo(['Adet', '200 ₺’lik', '100 ₺’lik', '50 ₺’lik'], [_s(n) for n in _adet[:_yarim]]) + tablo(['Adet', '200 ₺’lik', '100 ₺’lik', '50 ₺’lik'], [_s(n) for n in _adet[_yarim:]]) + '''
 <h2 id="kac-tane">Bir tutar kaç tane 200 TL eder?</h2>
 <p>Elinizdeki ya da ödeyeceğiniz tutarın kaç adet 200 ₺’lik banknota karşılık geldiğini gösteren tablo:</p>
 ''' + tablo(['Tutar', 'Kaç tane 200 ₺', 'Kaç deste (100’lük)', 'Kaç tane 100 ₺'],
             [[f(t) + ' ₺', f(t // 200) + (f' + {f(t % 200)} ₺' if t % 200 else ''), f(t / 20000, 2).rstrip('0').rstrip(','), f(t // 100)]
              for t in (1000, 5000, 10000, 15000, 20000, 21000, 25000, 30000, 40000, 50000, 75000, 100000, 150000, 200000, 250000, 500000, 1000000)]) + '''
-<p>Formül: <b>Adet = Tutar ÷ 200</b>. Örneğin 21.000 ₺ = 105 tane 200 ₺, 25.000 ₺ = 125 tane 200 ₺ eder.</p>
+<p>Formül: <b>Adet = Tutar ÷ 200</b>. Örneğin 21.000 ₺ = 105 tane 200 ₺, 25.000 ₺ = 125 tane 200 ₺ eder. Tutar tam bölünmüyorsa kalanı küçük banknotlarla tamamlarsınız: 45.150 ₺ = 225 tane 200 ₺ + 1 tane 100 ₺ + 1 tane 50 ₺.</p>
 ''', faq=[('25 tane 200 TL ne kadar eder?', '25 × 200 = 5.000 TL eder.'),
-          ('75 tane 200 TL kaç TL?', '75 × 200 = 15.000 TL eder.'),
+          ('75 tane 200 TL ne kadar eder?', '75 × 200 = 15.000 TL eder.'),
+          ('150 tane 200 TL ne kadar eder?', '150 × 200 = 30.000 TL eder (1,5 deste).'),
           ('21 bin TL kaç tane 200 TL eder?', '21.000 ÷ 200 = 105 tane 200 TL eder.'),
           ('25 bin TL kaç tane 200 TL eder?', '25.000 ÷ 200 = 125 tane 200 TL eder.'),
           ('10.000 TL kaç tane 200 TL yapar?', '10.000 ÷ 200 = 50 tane 200 TL yapar.')])

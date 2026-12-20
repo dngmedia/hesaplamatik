@@ -8,10 +8,28 @@ def tr(x):
     return f"{x:,.0f}".replace(',', '.')
 
 
-ADET = [10, 25, 50, 75, 100, 150, 200, 225, 250, 300, 350, 400, 500, 1000]
-T200 = ''.join(f'<tr><td>{a} tane</td><td>{tr(a * 200)} ₺</td><td>{tr(a * 100)} ₺</td><td>{tr(a * 50)} ₺</td></tr>' for a in ADET)
-TABLO = ('<div style="overflow-x:auto"><table class="veri-tablo" aria-label="Banknot adet tablosu"><thead><tr><th>Adet</th><th>200 ₺’lik</th><th>100 ₺’lik</th><th>50 ₺’lik</th></tr></thead>'
+ADET = [10, 25, 50, 75, 100, 150, 200, 250, 300, 500, 1000]
+T200 = ''.join(f'<tr><td>{a} tane</td><td>{tr(a * 200)} ₺</td><td>{tr(a * 100)} ₺</td><td>{tr(a * 50)} ₺</td><td>{tr(a * 20)} ₺</td></tr>' for a in ADET)
+TABLO = ('<div style="overflow-x:auto"><table class="veri-tablo" aria-label="Banknot adet tablosu"><thead><tr><th>Adet</th><th>200 ₺’lik</th><th>100 ₺’lik</th><th>50 ₺’lik</th><th>20 ₺’lik</th></tr></thead>'
          f'<tbody>{T200}</tbody></table></div>')
+
+# GSC (20 Kas–18 Ara 2026): sorguların ~%95'i "N tane 200 TL ne kadar eder"; 1–300 arası hemen her sayı aranıyor.
+# En çok arananlar (gösterim sırası): 100, 50, 25, 40, 30, 75, 20, 60, 200, 90, 150, 80, 15, 70, 55.
+HIZLI = [100, 50, 25, 40, 30, 75, 20, 60, 200, 90, 150, 80]
+CHIPS = ('<div class="ps-chips">' + ''.join(
+    f'<button type="button" class="ps-chip" data-n="{n}"><b>{n} tane</b> → {tr(n * 200)} ₺</button>' for n in HIZLI) + '</div>')
+def _grup(a, b):
+    return '<div class="ps-grid">' + ''.join(
+        f'<button type="button" class="ps-c" data-n="{n}" id="t{n}"><span>{n} tane</span><b>{tr(n * 200)} ₺</b></button>' for n in range(a, b + 1)) + '</div>'
+IZGARA = ''.join(
+    (f'<h3 id="200tl-{a}-{b}">{a}–{b} tane 200 TL ne kadar eder?</h3>' + _grup(a, b)) if a == 1 else
+    (f'<details class="ps-d"{" open" if a <= 51 else ""}><summary><h3 id="200tl-{a}-{b}">{a}–{b} tane 200 TL ne kadar eder?</h3></summary>' + _grup(a, b) + '</details>')
+    for a, b in [(1, 50), (51, 100), (101, 150), (151, 200), (201, 250), (251, 300)])
+assert '46 tane</span><b>9.200 ₺' in IZGARA and '300 tane</span><b>60.000 ₺' in IZGARA
+PS_CSS = ('<style>.ps-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 18px}.ps-chip{background:var(--card,#1a1d2e);border:1px solid rgba(255,255,255,.12);color:inherit;border-radius:12px;padding:8px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-align:left}'
+          '.ps-chip b{color:#4f8ef7}.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:8px 0 18px}'
+          '.ps-c{display:flex;flex-direction:column;align-items:flex-start;background:var(--card,#1a1d2e);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;cursor:pointer;text-align:left}'
+          '.ps-c span{font-size:.75rem;opacity:.7}.ps-c b{font-size:.95rem}.ps-c:hover,.ps-chip:hover{border-color:#4f8ef7}.ps-d summary{cursor:pointer;list-style:revert}.ps-d summary h3{display:inline;margin:0}.ps-d{margin:6px 0 10px}</style>')
 
 FORM = '<div class="form-grid">' + ''.join(
     f'<div class="field"><label for="b{d}">{d} ₺ {"madeni para" if d == 1 else "banknot"} <small>adet</small></label><input type="number" id="b{d}" placeholder="0" inputmode="numeric"></div>'
@@ -19,6 +37,9 @@ FORM = '<div class="form-grid">' + ''.join(
 
 JS = r'''
 var DEN=[200,100,50,20,10,5,1];
+function psSec(n){var i=el('b200'); if(!i) return; DEN.forEach(function(d){var x=el('b'+d); if(x&&d!==200) x.value='';}); i.value=n; run(true); var c=document.querySelector('.calc-card,form'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-n]'); if(b&&(b.classList.contains('ps-c')||b.classList.contains('ps-chip'))){psSec(+b.getAttribute('data-n'));}});
+function onReady(){var q=(location.search.match(/[?&]adet=(\d{1,6})/)||[])[1]||(location.hash.match(/^#t(\d{1,4})$/)||[])[1]; if(q){var i=el('b200'); if(i){i.value=q; run(false);}}}
 function hesapla(){
   var top=0,adet=0,rows=[];
   DEN.forEach(function(d){var n=v('b'+d)||0; if(n<0||n%1) n=Math.round(Math.abs(n)); if(n>0){top+=n*d;adet+=n;rows.push([n+' × '+d+' ₺',tl(n*d)]);}});
@@ -26,7 +47,8 @@ function hesapla(){
   var deste=Math.floor(adet/100);
   rows.push(['Toplam banknot / para adedi',num(adet,0)+' adet'+(deste?' ('+deste+' deste'+(adet%100?' + '+(adet%100)+' adet':'')+')':'')]);
   rows.push(['Ortalama değer',tl(top/adet)]);
-  return {main:['Toplam tutar',tl(top)],sub:num(adet,0)+' adet para',rows:rows,
+  var tek=DEN.filter(function(d){return (v('b'+d)||0)>0;}); var cevap=(tek.length===1)?(num(v('b'+tek[0]),0)+' tane '+tek[0]+' ₺ = '+tl(top)):'';
+  return {main:['Toplam tutar',tl(top)],sub:cevap||(num(adet,0)+' adet para'),rows:rows,
     note:'1 deste = 100 banknot. Örneğin 1 deste 200 ₺ = 20.000 ₺, 1 deste 100 ₺ = 10.000 ₺.'};
 }
 '''
@@ -35,12 +57,18 @@ TOOLS.append(dict(
 slug='para-sayma-hesaplama', name='Para Sayma Hesaplama', cat='finans', ico='💵',
 title='Kaç Tane 200 TL Ne Kadar Eder? Anında Hesapla + Hazır Tablo | Hesaplarsın',
 desc='107 tane 200 TL 21.400 TL, 150 tane 30.000 TL eder; 21.000 TL için 105 tane 200 TL gerekir. Adedi yazın, toplamı ve deste sayısını 1 saniyede görün.',
-h1='💵 Para Sayma Hesaplama',
-lead='Her banknottan kaç tane olduğunu yazın; toplam tutarı, deste sayısını ve banknot dağılımını anında görün. Kasa sayımı, düğün takısı, harçlık birikimi ya da elden ödeme kontrolü için.',
+h1='💵 Kaç Tane 200 TL Ne Kadar Eder? Para Sayma Hesaplama',
+lead='200 ₺ kutusuna adedi yazın ya da aşağıdaki tablodan sayıya dokunun: kaç tane 200 TL’nin ne kadar ettiğini, deste sayısını ve karışık banknotların toplamını anında görün. Formül: adet × 200.',
 card_title='Banknot Sayma Hesaplayıcı', button='Toplamı Hesapla',
 form=FORM, js=JS,
-article=f'''<h2 id="tablo">Kaç tane 200 TL ne kadar eder? Hazır tablo</h2>
-<p>En çok sorulan adetler için toplam tutarlar. Formül basittir: <strong>adet × banknot değeri</strong>. Örneğin 225 tane 200 ₺ = 225 × 200 = <strong>45.000 ₺</strong>; 350 tane 200 ₺ = <strong>70.000 ₺</strong>.</p>
+article=PS_CSS + f'''<h2 id="tablo">Kaç tane 200 TL ne kadar eder?</h2>
+<p><strong>Kısa cevap:</strong> adedi 200 ile çarpın. <strong>100 tane 200 TL = 20.000 TL</strong> (1 deste), 50 tane = 10.000 TL, 25 tane = 5.000 TL. En çok sorulanlar (dokununca hesaplayıcıya yazılır):</p>
+{CHIPS}
+<h2 id="tam-tablo">1’den 300’e kadar 200 TL tablosu</h2>
+<p>Aradığınız sayıyı bulun; her kutu “adet → toplam tutar” gösterir. Örneğin 46 tane 200 TL = 46 × 200 = <strong>9.200 ₺</strong>, 133 tane 200 TL = <strong>26.600 ₺</strong>. 300’den büyük adetler için hesaplayıcıyı kullanın.</p>
+{IZGARA}
+<h2 id="kupurler">100, 50 ve 20 TL’lik banknotlarla karşılaştırma</h2>
+<p>Aynı adet farklı banknotlarda ne eder? 100 ₺’lik için adedi 100 ile, 50 ₺’lik için 50 ile çarpın.</p>
 {TABLO}
 <h2 id="deste">Deste nedir, 1 deste para kaç TL?</h2>
 <p>Bankalarda ve kasalarda banknotlar 100’lük paketler halinde sayılır; buna <strong>deste</strong> denir. Yani:</p>
@@ -49,18 +77,23 @@ article=f'''<h2 id="tablo">Kaç tane 200 TL ne kadar eder? Hazır tablo</h2>
 <li>1 deste 50 ₺ = <strong>5.000 ₺</strong></li>
 <li>1 deste 20 ₺ = <strong>2.000 ₺</strong></li></ul>
 <p>Bankalar genellikle 10 desteyi (1.000 banknot) bir <strong>paket</strong> olarak bantlar. 1 paket 200 ₺ = 200.000 ₺ eder.</p>
-<h2 id="tersten">Tersten hesap: Bir tutar kaç tane 200 TL eder?</h2>
-<p>Tutarı banknot değerine bölün. Örneğin 100.000 ₺ = 100.000 ÷ 200 = <strong>500 tane 200 ₺</strong>; 50.000 ₺ = <strong>250 tane 200 ₺</strong>. Tutar tam bölünmüyorsa kalan kısmı küçük banknotlarla tamamlarsınız: 45.150 ₺ = 225 tane 200 ₺ + 1 tane 100 ₺ + 1 tane 50 ₺.</p>
+<h2 id="banknotlar">Tedavüldeki banknotlar: en büyük kupür 200 TL</h2>
+<p>Türkiye’de tedavüldeki banknotlar <strong>5, 10, 20, 50, 100 ve 200 TL</strong>’dir; en büyük kupür 200 TL’dir. 500 TL ya da 1.000 TL’lik banknot bulunmaz. Merkez Bankası zaman zaman aynı tasarımın yeni “tertip”lerini (imza ve küçük güvenlik farklarıyla) çıkarır; örneğin yeni tertip 50 TL ve 5 TL banknotlar 11 Eylül 2026’da tedavüle verildi. Eski tertipler geçerliliğini korur, yani sayarken hepsini aynı değerle toplarsınız.</p>
 <h2 id="ipucu">Elden büyük tutar sayarken dikkat</h2>
 <ul><li>Banknotları önce değerine göre ayırın, sonra 100’lük desteler yapın; her desteyi ayrı sayıp üstüne not edin.</li>
 <li>Toplamı bu hesaplayıcıyla kontrol edin ve karşı tarafla birlikte doğrulayın.</li>
-<li>Büyük tutarlı ödemelerde banka havalesi hem iz bırakır hem sayım hatasını ortadan kaldırır.</li></ul>
+<li>Büyük tutarlı ödemelerde banka havalesi hem iz bırakır hem sayım hatasını ortadan kaldırır.</li>
+<li>Şüphelendiğiniz banknotta filigranı, güvenlik şeridini ve renk değiştiren mürekkebi ışığa tutup kontrol edin; Merkez Bankası’nın “Dolaşımdaki Banknotlar” sayfasında her kupürün güvenlik özellikleri anlatılır.</li></ul>
 <p>Döviz karşılığı için <a href="https://hesaplarsin.com/doviz-cevirici.html">döviz çevirici</a>, yüzde hesapları için <a href="https://hesaplarsin.com/yuzde-hesaplama.html">yüzde hesaplama</a> aracını kullanabilirsiniz.</p>''',
-faq=[('225 tane 200 TL ne kadar eder?', '225 × 200 = 45.000 TL eder.'),
-     ('350 tane 200 TL kaç TL?', '350 × 200 = 70.000 TL eder.'),
-     ('500 adet 200 TL ne kadar?', '500 × 200 = 100.000 TL eder; bu da 5 deste 200 TL demektir.'),
+faq=[('100 tane 200 TL ne kadar eder?', '100 × 200 = 20.000 TL eder. 100 banknot 1 deste olduğu için 1 deste 200 TL de 20.000 TL’dir.'),
+     ('50 tane 200 TL ne kadar eder?', '50 × 200 = 10.000 TL eder (yarım deste).'),
+     ('40 tane 200 TL ne kadar eder?', '40 × 200 = 8.000 TL eder.'),
+     ('30 tane 200 TL ne kadar eder?', '30 × 200 = 6.000 TL eder.'),
+     ('20 tane 200 TL ne kadar eder?', '20 × 200 = 4.000 TL eder.'),
+     ('60 tane 200 TL ne kadar eder?', '60 × 200 = 12.000 TL eder.'),
+     ('200 tane 200 TL ne kadar eder?', '200 × 200 = 40.000 TL eder; bu 2 deste 200 TL demektir.'),
      ('1 deste 200 TL kaç para?', '1 deste 100 banknottan oluşur: 100 × 200 = 20.000 TL.'),
-     ('100 bin TL kaç tane 200 TL eder?', '100.000 ÷ 200 = 500 tane 200 TL banknot eder.')],
+     ('100 bin TL kaç tane 200 TL eder?', '100.000 ÷ 200 = 500 tane 200 TL banknot eder (5 deste).')],
 related=['yuzde-hesaplama', 'doviz-cevirici', 'enflasyon-hesaplama', 'gun-hesaplama'],
 badges=['✓ Ücretsiz', 'Anında Sonuç', 'Kayıt Gerektirmez'],
 ))
