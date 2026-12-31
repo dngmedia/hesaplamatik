@@ -66,7 +66,7 @@ EVENTS += [
     ('2027-05-13', 'faiz', 'TCMB Enflasyon Raporu', 'Merkez Bankası enflasyon tahminlerini günceller', '/enflasyon-hesaplama.html'),
     ('2027-06-10', 'faiz', 'TCMB faiz kararı (PPK)', 'Para Politikası Kurulu toplantısı', '/mevduat-faizi-hesaplama.html'),
     ('2026-11-30', 'vergi', 'Emlak vergisi 2. taksit son gün', '2026 emlak vergisinin ikinci taksiti', '/blog/yeniden-degerleme-orani-2026.html'),
-    ('2026-12-31', 'maas', '2027 asgari ücretin açıklanması (beklenen)', 'Asgari Ücret Tespit Komisyonu kararı, Aralık sonu', '/asgari-ucret-hesaplama.html'),
+    ('2026-12-22', 'maas', '2027 asgari ücret açıklandı', 'Brüt 42.966 ₺, net 36.521,10 ₺ (%30,08 artış); 1 Ocak 2027’de yürürlüğe girer', '/asgari-ucret-2027-hesaplama.html'),
     ('2027-01-01', 'maas', 'Yeni yıl tutarları yürürlüğe girer', 'Asgari ücret, vergi dilimleri, MTV ve harçlar, SGK tavanı', '/net-maas-hesaplama.html'),
     ('2027-01-15', 'maas', 'Memurlara Ocak zamlı maaş', 'Memur maaşları her ayın 15’inde peşin ödenir', '/memur-maaslari.html'),
     ('2027-02-01', 'vergi', 'MTV 1. taksit son gün', '31 Ocak Pazar olduğu için süre 1 Şubat’a uzar', '/mtv-hesaplama.html'),
@@ -127,7 +127,7 @@ card_title='Sıradaki açıklamaya kaç gün kaldı?', button='Göster',
 badges=['✓ Ücretsiz', 'Her ay güncellenir', 'Resmî takvimler'],
 form=FORM, js=JS,
 article=f'''
-<p><b>Kısa cevap:</b> Sıradaki enflasyon verisi (<b>{h_enf[1]}</b>) <b>{tr(h_enf[0])}</b> saat 10:00’da TÜİK tarafından açıklanacak; aynı gün o ayın kira artış oranı da belli olur. Memur ve emekli zammını belirleyen Aralık 2026 enflasyonu <b>4 Ocak 2027</b>’de, 2027 asgari ücreti ise Aralık 2026’nın son günlerinde açıklanacak.</p>
+<p><b>Kısa cevap:</b> Sıradaki enflasyon verisi (<b>{h_enf[1]}</b>) <b>{tr(h_enf[0])}</b> saat 10:00’da TÜİK tarafından açıklanacak; aynı gün o ayın kira artış oranı da belli olur. Memur ve emekli zammını belirleyen Aralık 2026 enflasyonu <b>4 Ocak 2027</b>’de. 2027 asgari ücreti 22 Aralık 2026’da açıklandı: net 36.521,10 ₺.</p>
 
 <h2 id="yakin">Önümüzdeki 45 günde açıklanacaklar</h2>
 {YAKIN}
@@ -149,8 +149,8 @@ article=f'''
 <h2 id="memur">Memur maaşı ne zaman yatar?</h2>
 <p>Memur maaşları her ayın <b>15’inde peşin</b> ödenir. Ocak 2027 zammı Aralık enflasyonunun açıklanacağı 4 Ocak 2027’de kesinleşecek ve <b>15 Ocak 2027</b> maaşına yansıyacak. Temmuz zammı ise Haziran enflasyonuyla (5 Temmuz 2027) kesinleşir. Unvanlara göre maaşlar için <a href="/memur-maaslari.html">memur maaşları</a> sayfamıza bakın.</p>
 
-<h2 id="asgari">Asgari ücret ne zaman açıklanacak?</h2>
-<p>2027 asgari ücreti için Asgari Ücret Tespit Komisyonu ilk toplantısını <b>9 Aralık 2026</b>’da yaptı; işçi tarafını temsil eden TÜRK-İŞ bu toplantıya katılmadı ve rakam konuşulmadı. İkinci toplantı <b>15 Aralık 2026</b>’da yapıldı; TÜRK-İŞ yine katılmadı ve rakam açıklanmadı. Üçüncü toplantının tarihi henüz duyurulmadı. Kararın <b>Aralık sonuna kadar</b> açıklanması, yeni asgari ücretin <b>1 Ocak 2027</b>’de yürürlüğe girmesi bekleniyor. 2026 asgari ücreti geçen yıl 23 Aralık’ta, üçüncü toplantının ardından açıklanmıştı. Tahminler için <a href="/blog/asgari-ucret-2027.html">Asgari Ücret 2027</a> yazımıza bakın.</p>
+<h2 id="asgari">2027 asgari ücret açıklandı</h2>
+<p>Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan 22 Aralık 2026’da 2027 asgari ücretini açıkladı: aylık brüt <b>42.966 ₺</b>, net <b>36.521,10 ₺</b>; net ücret 2026’ya göre %30,08 arttı. Yeni tutar 1 Ocak 2027’de yürürlüğe giriyor. Ayrıntılar: <a href="/asgari-ucret-2027-hesaplama.html">asgari ücret 2027 hesaplama</a>.</p>
 
 <h2 id="faiz">Faiz kararı ne zaman? TCMB PPK toplantıları</h2>
 <p>Merkez Bankası Para Politikası Kurulu (PPK) faiz kararlarını toplantı günü saat 14:00’te açıklar. Faiz kararları mevduat ve kredi faizlerini doğrudan etkiler. <strong>Son karar (10 Aralık 2026):</strong> politika faizi <b>%36</b>’da sabit tutuldu. Bir önceki toplantıda (22 Ekim 2026) faiz %37’den %36’ya indirilmiş, gecelik borç verme faizi %39, gecelik borçlanma faizi %34,5 olmuştu. Sıradaki karar 21 Ocak 2027’de.</p>

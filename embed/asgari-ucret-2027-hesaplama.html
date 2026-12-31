@@ -119,12 +119,8 @@ body{background:transparent}.emb{max-width:680px;margin:0 auto;padding:8px}.emb 
 .emb-foot a{color:var(--brand);font-weight:700;text-decoration:none}#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;display:none;font-size:.9rem}</style>
 </head><body><div class="emb">
 <section class="card" aria-label="Asgari Ücret 2027 Hesaplama">
-  <div class="card-title">2027 Asgari Ücret Senaryo Hesaplayıcı</div>
-  <div class="form-grid">
-<div class="field full"><label for="sen">Artış senaryosu</label><select id="sen" onchange="if(this.value!=='x')el('oran').value=String(this.value).replace('.',',')"><option value="27.0">2026 zammıyla aynı (%27,00)</option><option value="28.4">OVP 2026 yıl sonu enflasyon tahmini (%28,40)</option><option value="29.93">TCMB Piyasa Katılımcıları Anketi (Aralık) (%29,93)</option><option value="30.39">Finansal Kurumlar Birliği tahmini (%30,39)</option><option value="35.0">Enflasyonun 5 puan üstü (%35,00)</option><option value="x">Kendi oranımı gireceğim</option></select></div>
-<div class="field"><label for="oran">Zam oranı (%)</label><input type="text" autocomplete="off" id="oran" value="27" inputmode="decimal"></div>
-<div class="field"><label for="tesvik">İşveren SGK payı</label><select id="tesvik"><option value="19.75" selected>%19,75 (2 puan prim teşvikiyle)</option><option value="21.75">%21,75 (teşviksiz)</option></select></div>
-</div>
+  <div class="card-title">2027 Asgari Ücret Hesaplayıcı</div>
+  <div class="form-grid"><div class="field"><label for="gun">Ay içinde çalışılan gün <small>tam ay = 30</small></label><input type="text" autocomplete="off" id="gun" value="30" inputmode="numeric"></div><div class="field"><label for="tesvik">İşveren SGK payı</label><select id="tesvik"><option value="19.75" selected>%19,75 (2 puan prim teşvikiyle)</option><option value="21.75">%21,75 (teşviksiz)</option></select></div></div>
   <button class="btn-calc" type="button" onclick="run()">Hesapla</button>
   <div id="result" aria-live="polite"></div>
   <div class="emb-foot"><span>Bilgi amaçlıdır.</span><a href="https://hesaplarsin.com/asgari-ucret-2027-hesaplama.html" target="_blank" rel="noopener">Asgari Ücret 2027 Hesaplama · Hesaplarsın</a></div>
@@ -175,18 +171,17 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 
-var B26=33030, N26=28075.50;
+var B27=42966, N26=28075.50;
 function hesapla(){
-  var o=v('oran'); if(isNaN(o)||o<0||o>150) return 'Zam oranını 0 ile 150 arasında girin.';
-  var r2=function(x){return Math.round(x*100)/100;}, b=r2(B26*(1+o/100)), sgk=r2(b*0.14), iss=r2(b*0.01), n=r2(b-sgk-iss), isv=+el('tesvik').value/100, mal=b*(1+isv+0.02);
-  return {main:['2027 net asgari ücret (tahmini)', tl(n)], sub:'%'+num(o,2)+' zamla · brüt '+tl(b)+' · net artış +'+tl(n-N26),
+  var g=v('gun'); if(isNaN(g)||g<1||g>30) return 'Çalışılan gün sayısını 1 ile 30 arasında girin.';
+  var r2=function(x){return Math.round(x*100)/100;}, b=r2(B27/30*g), sgk=r2(b*0.14), iss=r2(b*0.01), n=r2(b-sgk-iss), isv=+el('tesvik').value/100, mal=b*(1+isv+0.02);
+  return {main:['2027 net asgari ücret', tl(n)], sub:(g<30?g+' günlük ücret · ':'')+'brüt '+tl(b)+(g===30?' · 2026’ya göre +'+tl(n-N26):''),
     rows:[['2027 brüt asgari ücret',tl(b),'hl'],['SGK işçi payı (%14)','−'+tl(sgk),'neg'],['İşsizlik sigortası işçi payı (%1)','−'+tl(iss),'neg'],
           ['Gelir ve damga vergisi','0 ₺ (asgari ücret istisnası)'],['2027 net asgari ücret',tl(n),'hl'],
-          ['2026’ya göre net artış','+'+tl(n-N26)+' (aylık)'],['Yıllık net artış','+'+tl((n-N26)*12)],
-          ['İşverene toplam maliyet',tl(mal)],['Saatlik brüt ücret (225 saat)',tl(b/225)],['Saatlik net ücret',tl(n/225)],
-          ['Fazla mesai saat ücreti (brüt, %50 zamlı)',tl(b/225*1.5)],['Günlük brüt ücret',tl(b/30)],
-          ['İşsizlik ödeneği üst sınırı (brütün %80’i)',tl(b*0.8)]],
-    note:'Tahmindir: 2027 asgari ücreti henüz açıklanmadı. Hesap, asgari ücrete gelir ve damga vergisi istisnasının 2027’de de süreceği varsayımına dayanır. Rakam açıklandığı gün sayfa güncellenecektir.'};
+          ['İşverene toplam maliyet',tl(mal)],['Saatlik brüt ücret (225 saat)',tl(B27/225)],['Saatlik net ücret',tl(B27*0.85/225)],
+          ['Fazla mesai saat ücreti (brüt, %50 zamlı)',tl(B27/225*1.5)],['Günlük brüt ücret',tl(B27/30)],
+          ['İşsizlik ödeneği üst sınırı (brütün %80’i)',tl(B27*0.8)]],
+    note:'Resmî tutar: 2027 asgari ücreti brüt 42.966 ₺, net 36.521,10 ₺ (Çalışma ve Sosyal Güvenlik Bakanlığı, 22 Aralık 2026). 1 Ocak–31 Aralık 2027 döneminde geçerlidir.'};
 }
 function onReady(){ run(false); }
 

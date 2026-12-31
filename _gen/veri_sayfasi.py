@@ -140,7 +140,7 @@ def run():
   <p style="font-size:.85rem;color:var(--muted)">Aile yardımı, ek ders, nöbet, döner sermaye ve bölgesel ödemeler hariç net tutarlar. Ocak 2027 tahminleri için <a href="{BASE}/memur-maaslari.html">memur maaşları</a> sayfasına bakın.</p>
   <h2>Asgari ücretin seyri (2023–2026)</h2>
   {TAR_T}
-  <p>2027 asgari ücreti Aralık 2026 sonunda açıklanacak. Farklı zam senaryolarında yeni tutarı <a href="{BASE}/asgari-ucret-2027-hesaplama.html">asgari ücret 2027 hesaplama</a> aracıyla görebilirsiniz.</p>
+  <p>2027 asgari ücreti açıklandı: brüt 42.966 ₺, net 36.521,10 ₺ (1 Ocak 2027’den itibaren). Döküm için <a href="{BASE}/asgari-ucret-2027-hesaplama.html">asgari ücret 2027 hesaplama</a> aracına bakabilirsiniz.</p>
   <h2>2026’da maaşa bağlı yasal tutarlar</h2>
   {YASAL_T}
   <h2>Yöntem ve kaynaklar</h2>
